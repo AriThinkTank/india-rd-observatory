@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>India R&D Observatory</title>
+<meta name="description" content="A sourced, comparative tracker of research & development investment in India." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root{
+    --bg:#0D141F; --panel:#131D2B; --panel-2:#182436; --line:#243246; --line-soft:#1C2838;
+    --ink:#E8EEF6; --muted:#92A2B8; --faint:#62748C;
+    --india:#F2A03D; --india-soft:#3a2c17;
+    --global:#4FB7B3; --global2:#6E8CB0;
+    --gap:#E8694A; --target:#C9D44B; --pos:#5DCAA5;
+    --fdisplay:'Space Grotesk',system-ui,sans-serif;
+    --fbody:'IBM Plex Sans',system-ui,sans-serif;
+    --fmono:'IBM Plex Mono',ui-monospace,monospace;
+    --rail:248px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fbody);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--global)}
+  ::selection{background:var(--india);color:#1a1206}
+
+  /* ---------- layout ---------- */
+  .shell{display:grid;grid-template-columns:var(--rail) 1fr;min-height:100vh}
+  .rail{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:linear-gradient(180deg,#0e1623,#0b121c);padding:26px 20px;display:flex;flex-direction:column;overflow-y:auto}
+  .main{min-width:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+
+  /* ---------- rail content ---------- */
+  .brand{font-family:var(--fdisplay);font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.15;margin-bottom:2px}
+  .brand .dot{color:var(--india)}
+  .brand-sub{font-family:var(--fmono);font-size:10.5px;color:var(--faint);letter-spacing:.04em;text-transform:uppercase;margin-bottom:24px}
+  .navlist{list-style:none;margin:0;padding:0;flex:1}
+  .navlist a{display:flex;gap:11px;align-items:baseline;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:7px;font-size:13.5px;border-left:2px solid transparent;transition:background .15s,color .15s}
+  .navlist a:hover{background:var(--panel);color:var(--ink)}
+  .navlist a.active{background:var(--panel-2);color:var(--ink);border-left-color:var(--india)}
+  .navlist .ix{font-family:var(--fmono);font-size:11px;color:var(--faint);min-width:18px}
+  .navlist a.active .ix{color:var(--india)}
+  .rail-foot{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--fmono);font-size:10.5px;color:var(--faint);line-height:1.6}
+  .src-mode{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+  .src-mode b{color:var(--global);font-weight:500}
+
+  /* ---------- hero ---------- */
+  .hero{padding:62px 0 30px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--fmono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--india);margin:0 0 14px}
+  h1{font-family:var(--fdisplay);font-weight:600;font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px}
+  h1 em{font-style:normal;color:var(--india)}
+  .lede{font-size:17px;color:var(--muted);max-width:60ch;margin:0 0 30px}
+
+  /* spectrum (signature element) */
+  .spectrum{margin:34px 0 8px}
+  .spectrum-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fmono);font-size:11px;color:var(--faint);letter-spacing:.04em;margin-bottom:52px}
+  .spectrum-head .unit{text-transform:uppercase}
+  .track{position:relative;height:3px;background:var(--line);border-radius:3px;margin:0 0 6px}
+  .track .axline{position:absolute;inset:0;background:linear-gradient(90deg,var(--gap),#caa23a 30%,var(--global) 78%);border-radius:3px;opacity:.32}
+  .mk{position:absolute;top:-4px;transform:translateX(-50%);text-align:center;transition:left 1.1s cubic-bezier(.22,.61,.36,1)}
+  .mk .pin{width:2px;height:11px;background:var(--global2);margin:0 auto}
+  .mk .dot{width:11px;height:11px;border-radius:50%;background:var(--global2);margin:0 auto;border:2px solid var(--bg);position:relative;top:-1px}
+  .mk .lab{font-family:var(--fmono);font-size:10.5px;color:var(--muted);margin-top:6px;white-space:nowrap}
+  .mk .val{font-family:var(--fmono);font-size:11px;color:var(--ink);display:block}
+  .mk.india{z-index:5}
+  .mk.india .dot{background:var(--india);width:15px;height:15px;box-shadow:0 0 0 4px var(--india-soft)}
+  .mk.india .lab{color:var(--india);font-weight:500}
+  .mk.target{z-index:4}
+  .mk.target .pin{height:34px;background:var(--target);width:2px;top:-34px;position:relative}
+  .mk.target .dot{display:none}
+  .mk.target .lab{color:var(--target);position:relative;top:-78px}
+  .scale{position:relative;height:16px;margin-top:2px}
+  .scale span{position:absolute;transform:translateX(-50%);font-family:var(--fmono);font-size:10px;color:var(--faint)}
+
+  /* headline cards */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+  .card .lbl{font-size:12px;color:var(--muted);line-height:1.35;min-height:32px}
+  .card .num{font-family:var(--fmono);font-weight:500;font-size:30px;letter-spacing:-.02em;margin:6px 0 8px;color:var(--ink)}
+  .card.low .num{color:var(--gap)} .card.mixed .num{color:var(--india)}
+  .card .ctx{font-size:11.5px;color:var(--faint);line-height:1.45}
+  .card .yr{font-family:var(--fmono);font-size:10px;color:var(--faint);float:right}
+
+  /* ---------- sections ---------- */
+  section{padding:54px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:10px}
+  .sec-num{font-family:var(--fmono);font-size:12px;color:var(--india);letter-spacing:.1em}
+  h2{font-family:var(--fdisplay);font-weight:600;font-size:27px;letter-spacing:-.02em;margin:6px 0 10px}
+  .sec-intro{color:var(--muted);max-width:70ch;margin:0 0 26px;font-size:15px}
+  h3{font-family:var(--fdisplay);font-weight:500;font-size:15px;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid-3-2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  .chart-box{position:relative;width:100%;height:300px}
+  .chart-box.tall{height:380px}
+  .cap{font-family:var(--fmono);font-size:11px;color:var(--faint);margin-top:14px;line-height:1.55}
+  .cap a{color:var(--global);text-decoration:none;border-bottom:1px dotted var(--global)}
+  .cap a:hover{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* stat strip (corporate gap) */
+  .statstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .statstrip>div{background:var(--panel-2);padding:20px 18px}
+  .statstrip .num{font-family:var(--fmono);font-size:26px;color:var(--ink);letter-spacing:-.02em}
+  .statstrip .num.bad{color:var(--gap)}
+  .statstrip .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+  .pull{font-family:var(--fdisplay);font-weight:500;font-size:21px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);border-left:3px solid var(--gap);padding-left:18px;margin:4px 0 22px}
+  .pull b{color:var(--india);font-weight:600}
+
+  /* programme cards */
+  .progs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .prog{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;flex-direction:column}
+  .prog .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .prog h3{font-size:15.5px;margin:0;max-width:75%}
+  .prog .outlay{font-family:var(--fmono);font-size:18px;color:var(--india);white-space:nowrap;text-align:right}
+  .prog .outlay small{display:block;font-size:9.5px;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+  .tag{display:inline-block;font-family:var(--fmono);font-size:10px;letter-spacing:.03em;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+  .tag.research{color:var(--pos);border-color:#274a3f}
+  .tag.private{color:var(--india);border-color:#4a3a1d}
+  .tag.mission{color:var(--global);border-color:#1e4441}
+  .tag.incentive{color:var(--global2);border-color:#2c3a4d}
+  .prog .meta{font-size:12px;color:var(--muted);margin:8px 0}
+  .prog .note{font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft)}
+  .prog .stat{font-family:var(--fmono);font-size:11px;color:var(--muted)}
+
+  /* indicators */
+  .indgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .ind{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .ind .v{font-family:var(--fmono);font-size:24px;color:var(--global);letter-spacing:-.02em}
+  .ind .m{font-size:13px;color:var(--ink);margin:6px 0 3px}
+  .ind .c{font-size:11.5px;color:var(--faint);line-height:1.45}
+  .ind .c a{color:var(--global);text-decoration:none;border-bottom:1px dotted var(--global)}
+
+  /* sources / methodology */
+  .assume{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--india);border-radius:0 12px 12px 0;padding:16px 20px;margin-bottom:10px}
+  .assume li{font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.55}
+  .srctable{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  .srctable th{text-align:left;font-family:var(--fmono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);border-bottom:1px solid var(--line);padding:8px 10px}
+  .srctable td{border-bottom:1px solid var(--line-soft);padding:9px 10px;color:var(--muted);vertical-align:top}
+  .srctable td a{color:var(--global);text-decoration:none}
+  .srctable td a:hover{text-decoration:underline}
+  .srctype{font-family:var(--fmono);font-size:10px;color:var(--faint);white-space:nowrap}
+  .exportbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+  .btn{font-family:var(--fmono);font-size:12px;letter-spacing:.02em;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
+  .btn:hover{background:#20304a;border-color:var(--global)}
+  .btn .ic{color:var(--india)}
+  .foot{padding:40px 0 60px;color:var(--faint);font-size:12px;line-height:1.6}
+  .foot a{color:var(--global)}
+
+  /* mobile top bar */
+  .topbar{display:none}
+  @media(max-width:880px){
+    .shell{grid-template-columns:1fr}
+    .rail{display:none}
+    .topbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;background:#0c131e;border-bottom:1px solid var(--line);padding:12px 18px}
+    .topbar .brand{font-size:15px;margin:0}
+    .topbar select{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-family:var(--fmono);font-size:12px}
+    .wrap{padding:0 18px}
+    .cards{grid-template-columns:1fr 1fr}
+    .grid2,.grid-3-2,.progs{grid-template-columns:1fr}
+    .statstrip{grid-template-columns:1fr}
+    .indgrid{grid-template-columns:1fr 1fr}
+    h1{font-size:32px}
+  }
+  @media(max-width:520px){.cards,.indgrid{grid-template-columns:1fr}}
+  .loading{padding:120px 40px;text-align:center;color:var(--muted);font-family:var(--fmono)}
+  .err{max-width:680px;margin:80px auto;background:var(--panel);border:1px solid var(--gap);border-radius:12px;padding:24px 28px}
+  .err code{background:#0c131e;padding:2px 7px;border-radius:5px;color:var(--india);font-family:var(--fmono);font-size:13px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">India R&D <span class="dot">Observatory</span></div>
+  <select id="navsel" aria-label="Jump to section"></select>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="brand">India R&amp;D<br><span class="dot">Observatory</span></div>
+    <div class="brand-sub" id="railver">loading…</div>
+    <ul class="navlist" id="navlist"></ul>
+    <div class="rail-foot">
+      <div class="src-mode">data&nbsp;<b id="srcmode">data.json</b></div>
+      <div id="updated" style="margin-top:6px"></div>
+      <div style="margin-top:10px"><a href="#sources" style="color:var(--global);text-decoration:none">↗ sources &amp; methodology</a></div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div id="app"><div class="loading">Loading dataset…</div></div>
+  </main>
+</div>
+
+<script>
+const SECTIONS = [
+  {id:'overview', ix:'00', t:'Overview'},
+  {id:'national', ix:'01', t:'National R&D'},
+  {id:'funding',  ix:'02', t:'Who funds & performs'},
+  {id:'global',   ix:'03', t:'Global comparison'},
+  {id:'corporate',ix:'04', t:'The corporate gap'},
+  {id:'programmes',ix:'05',t:'Government programmes'},
+  {id:'output',   ix:'06', t:'Innovation output'},
+  {id:'sources',  ix:'07', t:'Sources & method'}
+];
+const C = {india:'#F2A03D',global:'#4FB7B3',global2:'#6E8CB0',gap:'#E8694A',target:'#C9D44B',pos:'#5DCAA5',
+  ink:'#E8EEF6',muted:'#92A2B8',faint:'#62748C',line:'#243246',panel:'#131D2B'};
+
+let DATA=null, CHARTS=[];
+
+/* ---------- data loading ----------
+   Default: read ./data.json (works on GitHub Pages, version-controlled, exportable).
+   Optional: if a Firestore loader has registered window.RD_LOAD (see
+   firebase/firestore-loader.js), use that instead — no other code changes needed. */
+async function loadData(){
+  if (typeof window.RD_LOAD === 'function'){
+    document.getElementById('srcmode') && (document.getElementById('srcmode').textContent='Firestore');
+    return await window.RD_LOAD();
+  }
+  const res = await fetch('./data.json',{cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return await res.json();
+}
+
+function srcLink(id){
+  const s = DATA.sources[id];
+  if(!s) return id;
+  return `<a href="${s.url}" target="_blank" rel="noopener">${s.publisher}, ${s.year}</a>`;
+}
+function srcLinks(ids){return [...new Set(ids)].map(srcLink).join(' · ');}
+
+/* ---------- render ---------- */
+function buildNav(){
+  const list = document.getElementById('navlist');
+  list.innerHTML = SECTIONS.map(s=>`<li><a href="#${s.id}" data-id="${s.id}"><span class="ix">${s.ix}</span><span>${s.t}</span></a></li>`).join('');
+  const sel = document.getElementById('navsel');
+  sel.innerHTML = SECTIONS.map(s=>`<option value="${s.id}">${s.ix} · ${s.t}</option>`).join('');
+  sel.onchange = ()=>{document.getElementById(sel.value).scrollIntoView();};
+  document.getElementById('railver').textContent = 'dataset '+DATA.meta.data_version;
+  document.getElementById('updated').textContent = 'updated '+DATA.meta.last_updated;
+}
+
+function esc(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function render(){
+  const m=DATA.meta;
+  const app=document.getElementById('app');
+  app.innerHTML = `
+  <div class="wrap">
+    <!-- 00 OVERVIEW -->
+    <header class="hero" id="overview">
+      <p class="eyebrow">${esc(m.subtitle)}</p>
+      <h1>India spends <em>0.64%</em> of GDP on R&amp;D.<br>The world's leaders spend three to ten times more.</h1>
+      <p class="lede">A single destination for India's research &amp; development picture — public and private investment, the corporate shortfall, government programmes, and where India stands against global leaders. Every figure is sourced and exportable.</p>
+      ${spectrumHTML()}
+      <div class="cards" id="hcards"></div>
+    </header>
+
+    <!-- 01 NATIONAL -->
+    <section id="national">
+      <span class="sec-num">01</span>
+      <h2>National R&amp;D investment</h2>
+      <p class="sec-intro">Gross Expenditure on R&amp;D (GERD) has more than doubled in absolute terms since 2010-11, yet as a share of GDP it has been stuck between 0.6% and 0.7% for two decades — roughly a third of the way to the long-stated 2% national target.</p>
+      <div class="grid-3-2">
+        <div class="panel">
+          <h3>GERD over time</h3>
+          <div class="legend"><span><i class="sw" style="background:${C.india}"></i>GERD (₹ crore)</span><span><i class="sw" style="background:${C.global}"></i>% of GDP</span></div>
+          <div class="chart-box"><canvas id="c_gerd" role="img" aria-label="India GERD over time in rupees crore and as percent of GDP"></canvas></div>
+          <p class="cap">Official DST/NSTMIS series (multi-year lag; latest firm figure 2020-21). ${srcLinks(['dst_glance_2022_23','pib_rd_2026'])}</p>
+        </div>
+        <div class="panel">
+          <h3>Distance to target</h3>
+          <div class="chart-box"><canvas id="c_target" role="img" aria-label="India R&D intensity 0.64 percent versus 2 percent national target"></canvas></div>
+          <p class="cap">India's 0.64% of GDP (2020-21) against the 2% national goal. ${srcLink('dst_glance_2022_23')}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 FUNDING -->
+    <section id="funding">
+      <span class="sec-num">02</span>
+      <h2>Who funds &amp; performs the research</h2>
+      <p class="sec-intro">India's R&amp;D is government-led: roughly two-thirds is public, and within that, strategic mission agencies (defence, space, atomic energy) dominate. In most advanced economies the proportions are reversed, with business performing the majority of R&amp;D.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>R&amp;D by sector (2020-21)</h3>
+          <div class="legend" id="comp_legend"></div>
+          <div class="chart-box"><canvas id="c_comp" role="img" aria-label="Share of India R&D by sector: government two thirds, private industry 36 percent"></canvas></div>
+          <p class="cap">${srcLink('dst_glance_2022_23')}</p>
+        </div>
+        <div class="panel">
+          <h3>Central government R&amp;D by agency</h3>
+          <div class="chart-box tall"><canvas id="c_agency" role="img" aria-label="Share of central government R&D by scientific agency, led by DRDO and space"></canvas></div>
+          <p class="cap">Top 10 of 12 major scientific agencies. ${srcLink('dst_glance_2022_23')}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 GLOBAL -->
+    <section id="global">
+      <span class="sec-num">03</span>
+      <h2>India vs the global leaders</h2>
+      <p class="sec-intro">Global R&amp;D reached about US$2.8 trillion in 2023, with Asia accounting for 46%. On R&amp;D intensity, structure (business share) and researcher density, India sits far below the frontier. India's figure is 2020-21; comparators are 2022-23 — the gap is structural and stable, but years are labelled per metric.</p>
+      <div class="panel">
+        <h3>R&amp;D intensity — % of GDP</h3>
+        <div class="chart-box tall"><canvas id="c_country" role="img" aria-label="R&D as percent of GDP by country, India lowest at 0.64 percent, Israel highest at 6.3 percent"></canvas></div>
+        <p class="cap">India 2020-21 (DST); others 2022-23. ${srcLinks(['oecd_msti_2025','ssti_oecd_2023','nsf_ncses_2025','dst_glance_2022_23'])}</p>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Business share of R&amp;D</h3>
+          <div class="chart-box"><canvas id="c_bshare" role="img" aria-label="Business sector share of R&D by country; India about 36 percent versus 78 percent in US and China"></canvas></div>
+          <p class="cap">Business-funded/performed share. India = private-sector industry (36%); business-enterprise incl. public-sector industry ≈ 41%. ${srcLinks(['oecd_msti_2025','dst_glance_2022_23'])}</p>
+        </div>
+        <div class="panel">
+          <h3>Researchers per million (FTE)</h3>
+          <div class="chart-box"><canvas id="c_res" role="img" aria-label="Researchers per million inhabitants; India about 260 versus South Korea about 8700"></canvas></div>
+          <p class="cap">India ≈ 260 (2020, approximate). ${srcLink('unesco_researchers')}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CORPORATE -->
+    <section id="corporate">
+      <span class="sec-num">04</span>
+      <h2>The corporate R&amp;D gap</h2>
+      <p class="sec-intro">The defining feature of India's R&amp;D shortfall is its private sector. Indian firms are highly profitable but invest little in research — well below global norms in every sector, and a falling share of their own rising sales.</p>
+      <p class="pull">India's ten largest non-financial firms earned <b>US$43.3 bn</b> in profit in 2021 — yet spent under <b>US$1 bn</b> on R&amp;D between them. That is 0.34% of sales, and just 2.2% of profit.</p>
+      <div class="statstrip" id="top10strip"></div>
+      <div class="panel" style="margin-top:18px">
+        <h3>R&amp;D intensity by sector — Indian firms vs world average</h3>
+        <div class="legend"><span><i class="sw" style="background:${C.india}"></i>Leading Indian firms</span><span><i class="sw" style="background:${C.global2}"></i>World sector average</span></div>
+        <div class="chart-box"><canvas id="c_sector" role="img" aria-label="R&D as percent of sales by sector: Indian firms far below world average in software, automotive and pharma"></canvas></div>
+        <p class="cap" id="sector_cap"></p>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>India Inc: R&amp;D is losing the race with sales &amp; profit</h3>
+          <div class="legend"><span><i class="sw" style="background:${C.gap}"></i>R&amp;D</span><span><i class="sw" style="background:${C.global2}"></i>Net sales</span><span><i class="sw" style="background:${C.global}"></i>Net profit</span></div>
+          <div class="chart-box"><canvas id="c_cagr" role="img" aria-label="10-year CAGR for pharma sample: R&D 6.6 percent grew slower than sales 9 percent and profit 11.5 percent"></canvas></div>
+          <p class="cap" id="cagr_cap"></p>
+        </div>
+        <div class="panel">
+          <h3>Global context</h3>
+          <p class="sec-intro" style="margin-bottom:14px" id="globalctx"></p>
+          <div class="chart-box" style="height:230px"><canvas id="c_global2000" role="img" aria-label="Share of world top 2000 corporate R&D by country; United States 47 percent, no Indian firm in the top tier"></canvas></div>
+          <p class="cap" id="g2000_cap"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PROGRAMMES -->
+    <section id="programmes">
+      <span class="sec-num">05</span>
+      <h2>Government programmes &amp; their scale</h2>
+      <p class="sec-intro">A new generation of instruments aims to lift R&amp;D — from the ANRF apex funder to the ₹1 lakh crore RDI patient-capital scheme and mission-mode bets on quantum and semiconductors. Outlays below are total approved corpus over each programme's period, colour-coded by instrument type.</p>
+      <div class="legend">
+        <span><i class="sw" style="background:${C.pos}"></i>Research funding</span>
+        <span><i class="sw" style="background:${C.india}"></i>Private/patient capital</span>
+        <span><i class="sw" style="background:${C.global}"></i>Mission R&amp;D</span>
+        <span><i class="sw" style="background:${C.global2}"></i>Manufacturing incentive</span>
+      </div>
+      <div class="progs" id="progcards"></div>
+      <div class="panel">
+        <h3>Announced outlay by programme (₹ crore)</h3>
+        <div class="chart-box"><canvas id="c_prog" role="img" aria-label="Announced outlay by programme in rupees crore; RDI scheme 1 lakh crore largest"></canvas></div>
+        <p class="cap">Total approved/announced corpus over each programme's stated period (not annual spend). Semiconductor &amp; PLI figures are largely manufacturing incentives, not GERD-style R&amp;D — see notes on each card.</p>
+      </div>
+    </section>
+
+    <!-- 06 OUTPUT -->
+    <section id="output">
+      <span class="sec-num">06</span>
+      <h2>Innovation output &amp; human capital</h2>
+      <p class="sec-intro">India's innovation rankings and IP filings have climbed sharply, and it leads lower-middle-income economies. But on a per-capita basis — researchers per million, depth of frontier research — the base remains thin.</p>
+      <div class="indgrid" id="indgrid"></div>
+    </section>
+
+    <!-- 07 SOURCES -->
+    <section id="sources">
+      <span class="sec-num">07</span>
+      <h2>Sources, methodology &amp; export</h2>
+      <p class="sec-intro">${esc(m.license)}</p>
+      <h3 style="margin:14px 0 8px;font-size:14px">Assumptions &amp; caveats — stated upfront</h3>
+      <div class="assume"><ul style="margin:0;padding-left:18px" id="caveats"></ul></div>
+      <p class="cap" style="margin:6px 0 4px"><b style="color:var(--ink)">Currency:</b> ${esc(m.fx_assumption)}</p>
+      <p class="cap" style="margin:4px 0 16px">${esc(m.currency_note)}</p>
+
+      <h3 style="margin:18px 0 4px;font-size:14px">Export the data &amp; verify</h3>
+      <div class="exportbar">
+        <button class="btn" id="dl_json"><span class="ic">↓</span> Full dataset (JSON)</button>
+        <button class="btn" id="dl_country"><span class="ic">↓</span> Country comparison (CSV)</button>
+        <button class="btn" id="dl_gerd"><span class="ic">↓</span> National GERD (CSV)</button>
+        <button class="btn" id="dl_sector"><span class="ic">↓</span> Corporate R&amp;D intensity (CSV)</button>
+        <button class="btn" id="dl_prog"><span class="ic">↓</span> Programmes (CSV)</button>
+      </div>
+
+      <h3 style="margin:22px 0 4px;font-size:14px">Full source list</h3>
+      <table class="srctable" id="srctable"><thead><tr><th>Source</th><th>Publisher</th><th>Type</th><th>Year</th></tr></thead><tbody></tbody></table>
+
+      <div class="foot">
+        India R&amp;D Observatory · dataset ${esc(m.data_version)} · This is an independent, open compilation of public data. It is not affiliated with the Government of India or any source listed. Figures are reproduced for analysis with attribution; always verify against the linked primary source before citing.
+      </div>
+    </section>
+  </div>`;
+
+  fillHeadlineCards();
+  fillTop10();
+  fillSectorCap();
+  fillCagrCap();
+  fillGlobalCtx();
+  fillProgrammes();
+  fillIndicators();
+  fillCaveats();
+  fillSourceTable();
+  positionSpectrum();
+  buildCharts();
+  wireExports();
+  wireScrollSpy();
+}
+
+/* ----- spectrum (hero signature) ----- */
+function spectrumHTML(){
+  const max=7;
+  return `<div class="spectrum" aria-hidden="true">
+    <div class="spectrum-head"><span>R&amp;D intensity spectrum</span><span class="unit">% of GDP · 0 → ${max}</span></div>
+    <div class="track" id="track"><div class="axline"></div></div>
+    <div class="scale" id="scaleticks"></div>
+  </div>`;
+}
+function positionSpectrum(){
+  const max=7;
+  const track=document.getElementById('track');
+  const pts=[
+    {v:0.64,lab:'India',cls:'india'},
+    {v:2.0,lab:'Target',cls:'target'},
+    {v:2.4,lab:'China',cls:''},
+    {v:3.45,lab:'USA',cls:''},
+    {v:5.0,lab:'Korea',cls:''},
+    {v:6.3,lab:'Israel',cls:''}
+  ];
+  pts.forEach((p,i)=>{
+    const el=document.createElement('div');
+    el.className='mk '+p.cls;
+    el.innerHTML = p.cls==='target'
+      ? `<div class="pin"></div><div class="lab">${p.lab} 2.0%</div>`
+      : `<div class="dot"></div><div class="lab">${p.lab}<span class="val">${p.v}%</span></div>`;
+    el.style.left='0%';
+    track.appendChild(el);
+    requestAnimationFrame(()=>{setTimeout(()=>{el.style.left=(p.v/max*100)+'%';}, 120+i*90);});
+  });
+  const sc=document.getElementById('scaleticks');
+  for(let i=0;i<=max;i++){const s=document.createElement('span');s.style.left=(i/max*100)+'%';s.textContent=i;sc.appendChild(s);}
+}
+
+function fillHeadlineCards(){
+  document.getElementById('hcards').innerHTML = DATA.headline_indicators.map(h=>`
+    <div class="card ${h.tone}">
+      <div class="lbl"><span class="yr">${esc(h.year)}</span>${esc(h.label)}</div>
+      <div class="num">${esc(h.value)}</div>
+      <div class="ctx">${esc(h.context)}</div>
+    </div>`).join('');
+}
+
+function fillTop10(){
+  const t=DATA.corporate_gap.top10_nonfinancial_2021;
+  document.getElementById('top10strip').innerHTML = `
+    <div><div class="num">$${t.total_sales_usd_bn} bn</div><div class="lbl">Combined sales · top 10 non-financial firms (2021)</div></div>
+    <div><div class="num">$${t.total_profit_usd_bn} bn</div><div class="lbl">Combined net profit</div></div>
+    <div><div class="num bad">$${t.total_rd_usd_bn} bn</div><div class="lbl">Combined R&amp;D — 0.34% of sales</div></div>`;
+}
+function fillSectorCap(){
+  const s=DATA.corporate_gap.sector_intensity;
+  document.getElementById('sector_cap').innerHTML =
+    'R&D as % of turnover, leading Indian firms vs global sector average (mostly FY2021). Automotive figure includes Tata Motors\' UK subsidiary JLR; excluding it, Indian auto R&D falls to ~1%. '+srcLink('forbes_urbanomics');
+}
+function fillCagrCap(){
+  const p=DATA.corporate_gap.india_inc_trend;
+  document.getElementById('cagr_cap').innerHTML = esc(p.pharma_sample.interpretation)+' (10-yr CAGR, BS1000 pharma sample, FY25.) '+srcLink('bs_india_inc_2026');
+}
+function fillGlobalCtx(){
+  const g=DATA.global_corporate_context.scoreboard_2025;
+  document.getElementById('globalctx').innerHTML =
+    `The world's top 2,000 corporate R&amp;D investors spent €${g.top2000_rd_eur_bn} bn in ${g.ref_year} (~90% of global business R&amp;D). The top five — ${g.top5_companies.join(', ')} — alone are ~${g.top5_share_pct}% of it. No Indian firm appears in the global top tier.`;
+  document.getElementById('g2000_cap').innerHTML = 'Share of top-2,000 corporate R&D by region. '+srcLink('jrc_scoreboard_2025');
+}
+
+function fillProgrammes(){
+  const cls={research_funding:'research',private_capital:'private',mission_rd:'mission',manufacturing_incentive:'incentive'};
+  document.getElementById('progcards').innerHTML = DATA.government_programmes.programmes.map(p=>{
+    const outlay = p.outlay_cr ? `₹${(p.outlay_cr).toLocaleString('en-IN')} cr<small>${esc(p.period)}</small>` : `—<small>see note</small>`;
+    return `<div class="prog">
+      <div class="top"><h3>${esc(p.name)}</h3><div class="outlay">${outlay}</div></div>
+      <div><span class="tag ${cls[p.category]||''}">${esc(p.type.split('(')[0].trim())}</span></div>
+      <div class="meta"><span class="stat">${esc(p.agency)}</span> · status: ${esc(p.status)}</div>
+      <div class="meta">Focus: ${p.focus.map(esc).join(' · ')}</div>
+      <div class="note">${esc(p.note)} <a href="${DATA.sources[p.source].url}" target="_blank" rel="noopener" style="color:var(--global);text-decoration:none">↗ source</a></div>
+    </div>`;
+  }).join('');
+}
+function fillIndicators(){
+  document.getElementById('indgrid').innerHTML = DATA.innovation_output.indicators.map(i=>`
+    <div class="ind">
+      <div class="v">${esc(i.value)}</div>
+      <div class="m">${esc(i.metric)}${i.of?` <span style="color:var(--faint);font-size:11px">of ${esc(i.of)}</span>`:''}</div>
+      <div class="c">${esc(i.trend||i.comparison||'')} ${i.year?`· ${esc(i.year)} · `:''}${srcLink(i.source)}</div>
+    </div>`).join('');
+}
+function fillCaveats(){
+  document.getElementById('caveats').innerHTML = DATA.meta.important_caveats.map(c=>`<li>${esc(c)}</li>`).join('');
+}
+function fillSourceTable(){
+  const tb=document.querySelector('#srctable tbody');
+  tb.innerHTML = Object.values(DATA.sources)
+    .sort((a,b)=>a.type.localeCompare(b.type)||a.publisher.localeCompare(b.publisher))
+    .map(s=>`<tr><td><a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a></td><td>${esc(s.publisher)}</td><td class="srctype">${esc(s.type)}</td><td>${esc(s.year)}</td></tr>`).join('');
+}
+
+/* ----- charts ----- */
+const baseGrid={color:'#1C2838'}, baseTick={color:'#92A2B8',font:{family:'IBM Plex Mono',size:11}};
+function noLegend(){return {legend:{display:false}};}
+function buildCharts(){
+  CHARTS.forEach(c=>c.destroy()); CHARTS=[];
+  Chart.defaults.font.family='IBM Plex Sans';
+  Chart.defaults.color='#92A2B8';
+
+  // GERD time series (dual axis)
+  const g=DATA.national_gerd.series;
+  const yrs=g.map(d=>d.year);
+  CHARTS.push(new Chart(c('c_gerd'),{
+    data:{labels:yrs,datasets:[
+      {type:'bar',label:'GERD (₹ crore)',yAxisID:'y',data:g.map(d=>d.gerd_cr),backgroundColor:'#F2A03D',borderRadius:3,maxBarThickness:46},
+      {type:'line',label:'% of GDP',yAxisID:'y1',data:g.map(d=>d.pct_gdp),borderColor:'#4FB7B3',backgroundColor:'#4FB7B3',borderWidth:2,pointRadius:4,pointStyle:'rectRot',spanGaps:true,tension:.15}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:noLegend(),
+      scales:{
+        y:{position:'left',grid:baseGrid,ticks:{...baseTick,callback:v=>v?(v/1000)+'k':0},title:{display:true,text:'₹ crore',color:'#62748C',font:{size:10}}},
+        y1:{position:'right',min:0,max:2.2,grid:{drawOnChartArea:false},ticks:{...baseTick,callback:v=>v+'%'}},
+        x:{grid:{display:false},ticks:baseTick}
+      }}}));
+
+  // target gauge (horizontal stacked)
+  CHARTS.push(new Chart(c('c_target'),{
+    type:'bar',
+    data:{labels:['India 2020-21'],datasets:[
+      {label:'Achieved',data:[0.64],backgroundColor:'#F2A03D',borderRadius:4,barThickness:38},
+      {label:'Gap to 2% target',data:[1.36],backgroundColor:'#243246',borderRadius:4,barThickness:38}
+    ]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,labels:{boxWidth:11,boxHeight:11,color:'#92A2B8',font:{size:11}}},
+        tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.raw+'% of GDP'}}},
+      scales:{x:{stacked:true,max:2.2,grid:baseGrid,ticks:{...baseTick,callback:v=>v+'%'}},y:{stacked:true,grid:{display:false},ticks:baseTick}}}}));
+
+  // composition donut
+  const comp=DATA.gerd_composition.shares;
+  const compColors=comp.map(s=>s.group==='private'?'#F2A03D':['#4FB7B3','#3f8f8b','#356f6c','#6E8CB0'][comp.filter(x=>x.group==='government').indexOf(s)] || '#4FB7B3');
+  document.getElementById('comp_legend').innerHTML = comp.map((s,i)=>`<span><i class="sw" style="background:${compColors[i]}"></i>${esc(s.sector)} ${s.pct}%</span>`).join('');
+  CHARTS.push(new Chart(c('c_comp'),{
+    type:'doughnut',
+    data:{labels:comp.map(s=>s.sector),datasets:[{data:comp.map(s=>s.pct),backgroundColor:compColors,borderColor:'#131D2B',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+'%'}}}}}));
+
+  // agency
+  const a=DATA.agency_shares.shares;
+  CHARTS.push(new Chart(c('c_agency'),{
+    type:'bar',
+    data:{labels:a.map(x=>x.agency),datasets:[{data:a.map(x=>x.pct),backgroundColor:'#6E8CB0',borderRadius:3}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw+'% of central govt R&D'}}},
+      scales:{x:{grid:baseGrid,ticks:{...baseTick,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:11}}}}}}));
+
+  // country intensity
+  const cc=[...DATA.country_comparison.rows].sort((x,y)=>y.pct_gdp-x.pct_gdp);
+  CHARTS.push(new Chart(c('c_country'),{
+    type:'bar',
+    data:{labels:cc.map(r=>r.country),datasets:[{data:cc.map(r=>r.pct_gdp),
+      backgroundColor:cc.map(r=>r.is_india?'#F2A03D':(r.country.includes('average')||r.country==='EU-27'?'#3a4a5e':'#4FB7B3')),borderRadius:3}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>ctx.raw+'% of GDP ('+cc[ctx.dataIndex].year+')'}}},
+      scales:{x:{grid:baseGrid,ticks:{...baseTick,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:11.5}}}}}}));
+
+  // business share
+  const bs=DATA.country_comparison.rows.filter(r=>r.business_share_pct!=null).sort((x,y)=>y.business_share_pct-x.business_share_pct);
+  CHARTS.push(new Chart(c('c_bshare'),{
+    type:'bar',
+    data:{labels:bs.map(r=>r.country),datasets:[{data:bs.map(r=>r.business_share_pct),
+      backgroundColor:bs.map(r=>r.is_india?'#F2A03D':'#6E8CB0'),borderRadius:3}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw+'% business-led'}}},
+      scales:{x:{grid:baseGrid,max:100,ticks:{...baseTick,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:11}}}}}}));
+
+  // researcher density
+  const rd=DATA.country_comparison.rows.filter(r=>r.researchers_per_million!=null).sort((x,y)=>y.researchers_per_million-x.researchers_per_million);
+  CHARTS.push(new Chart(c('c_res'),{
+    type:'bar',
+    data:{labels:rd.map(r=>r.country),datasets:[{data:rd.map(r=>r.researchers_per_million),
+      backgroundColor:rd.map(r=>r.is_india?'#F2A03D':'#4FB7B3'),borderRadius:3}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw.toLocaleString()+' per million'}}},
+      scales:{x:{grid:baseGrid,ticks:{...baseTick,callback:v=>v.toLocaleString()}},y:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:11}}}}}}));
+
+  // sector intensity grouped
+  const si=DATA.corporate_gap.sector_intensity.rows;
+  CHARTS.push(new Chart(c('c_sector'),{
+    type:'bar',
+    data:{labels:si.map(r=>r.sector),datasets:[
+      {label:'Indian firms',data:si.map(r=>r.india_pct),backgroundColor:'#F2A03D',borderRadius:3},
+      {label:'World average',data:si.map(r=>r.world_pct),backgroundColor:'#6E8CB0',borderRadius:3}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.raw+'% of sales'}}},
+      scales:{y:{grid:baseGrid,ticks:{...baseTick,callback:v=>v+'%'}},x:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:12}}}}}}));
+
+  // cagr
+  const ps=DATA.corporate_gap.india_inc_trend.pharma_sample;
+  CHARTS.push(new Chart(c('c_cagr'),{
+    type:'bar',
+    data:{labels:['R&D','Net sales','Net profit'],datasets:[{data:[ps.rd_cagr_10yr_pct,ps.sales_cagr_10yr_pct,ps.profit_cagr_10yr_pct],
+      backgroundColor:['#E8694A','#6E8CB0','#4FB7B3'],borderRadius:4,maxBarThickness:64}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.raw+'% CAGR (10-yr)'}}},
+      scales:{y:{grid:baseGrid,ticks:{...baseTick,callback:v=>v+'%'}},x:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:12}}}}}}));
+
+  // global 2000 share
+  const sc=DATA.global_corporate_context.scoreboard_2025.country_rd_share_pct;
+  const ks=Object.keys(sc);
+  CHARTS.push(new Chart(c('c_global2000'),{
+    type:'doughnut',
+    data:{labels:ks,datasets:[{data:ks.map(k=>sc[k]),backgroundColor:['#4FB7B3','#E8694A','#6E8CB0','#caa23a','#3a4a5e'],borderColor:'#131D2B',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'right',labels:{boxWidth:10,boxHeight:10,color:'#92A2B8',font:{size:11},padding:8}},tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+'%'}}}}}));
+
+  // programmes outlay
+  const pr=DATA.government_programmes.programmes.filter(p=>p.outlay_cr);
+  const pcat={research_funding:'#5DCAA5',private_capital:'#F2A03D',mission_rd:'#4FB7B3',manufacturing_incentive:'#6E8CB0'};
+  CHARTS.push(new Chart(c('c_prog'),{
+    type:'bar',
+    data:{labels:pr.map(p=>p.name.replace(/\s*\(.*\)/,'').replace('Anusandhan National Research Foundation','ANRF').replace('India Semiconductor Mission / Semicon India','Semiconductor Mission').replace('Research, Development & Innovation','RDI Scheme').replace('National Quantum Mission','Quantum Mission')),
+      datasets:[{data:pr.map(p=>p.outlay_cr),backgroundColor:pr.map(p=>pcat[p.category]),borderRadius:3}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'₹'+ctx.raw.toLocaleString('en-IN')+' crore'}}},
+      scales:{x:{grid:baseGrid,ticks:{...baseTick,callback:v=>'₹'+(v/1000)+'k cr'}},y:{grid:{display:false},ticks:{...baseTick,font:{family:'IBM Plex Sans',size:11.5}}}}}}));
+}
+function c(id){return document.getElementById(id);}
+
+/* ----- exports ----- */
+function download(name,content,type){
+  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function toCSV(rows){
+  return rows.map(r=>r.map(c=>{c=c==null?'':String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',')).join('\n');
+}
+function wireExports(){
+  document.getElementById('dl_json').onclick=()=>download('india-rd-data.json',JSON.stringify(DATA,null,2),'application/json');
+  document.getElementById('dl_country').onclick=()=>{
+    const r=[['country','rd_pct_gdp','year','business_share_pct','researchers_per_million','researchers_year','source_url']];
+    DATA.country_comparison.rows.forEach(x=>r.push([x.country,x.pct_gdp,x.year,x.business_share_pct,x.researchers_per_million,x.researchers_year,DATA.sources[x.source].url]));
+    download('india-rd-country-comparison.csv',toCSV(r),'text/csv');
+  };
+  document.getElementById('dl_gerd').onclick=()=>{
+    const r=[['year','gerd_rs_crore','pct_gdp','ppp_usd_bn','source_url']];
+    DATA.national_gerd.series.forEach(x=>r.push([x.year,x.gerd_cr,x.pct_gdp,x.ppp_bn,DATA.sources[x.source].url]));
+    download('india-national-gerd.csv',toCSV(r),'text/csv');
+  };
+  document.getElementById('dl_sector').onclick=()=>{
+    const r=[['sector','india_rd_pct_of_sales','world_avg_pct_of_sales','india_firms','year','source_url']];
+    DATA.corporate_gap.sector_intensity.rows.forEach(x=>r.push([x.sector,x.india_pct,x.world_pct,x.india_firms,x.year,DATA.sources[x.source].url]));
+    download('india-corporate-rd-intensity.csv',toCSV(r),'text/csv');
+  };
+  document.getElementById('dl_prog').onclick=()=>{
+    const r=[['programme','agency','outlay_rs_crore','period','type','status','source_url']];
+    DATA.government_programmes.programmes.forEach(x=>r.push([x.name,x.agency,x.outlay_cr,x.period,x.type,x.status,DATA.sources[x.source].url]));
+    download('india-rd-programmes.csv',toCSV(r),'text/csv');
+  };
+}
+
+/* ----- scrollspy ----- */
+function wireScrollSpy(){
+  const links=[...document.querySelectorAll('.navlist a')];
+  const map=Object.fromEntries(links.map(a=>[a.dataset.id,a]));
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));map[e.target.id]?.classList.add('active');
+      const sel=document.getElementById('navsel');if(sel)sel.value=e.target.id;}});
+  },{rootMargin:'-30% 0px -60% 0px'});
+  SECTIONS.forEach(s=>{const el=document.getElementById(s.id);if(el)obs.observe(el);});
+}
+
+/* ----- boot -----
+   Runs immediately in JSON mode. For Firestore mode, set window.RD_DEFER = true
+   in a classic <script> before this file; the Firestore loader then calls
+   window.__bootObservatory() once it has registered window.RD_LOAD. */
+async function boot(){
+  try{
+    DATA=await loadData();
+    buildNav();
+    render();
+  }catch(e){
+    document.getElementById('app').innerHTML=`<div class="err">
+      <h2 style="margin-top:0;color:var(--gap)">Couldn't load <code>data.json</code></h2>
+      <p style="color:var(--muted)">The dashboard reads its data from <code>data.json</code> in the same folder. This works on GitHub Pages and any web server, but browsers block <code>fetch()</code> when a page is opened directly from disk (<code>file://</code>).</p>
+      <p style="color:var(--muted)">To preview locally, run a tiny server from this folder:</p>
+      <p><code>python3 -m http.server 8000</code></p>
+      <p style="color:var(--muted)">then open <code>http://localhost:8000</code>. Technical detail: ${esc(e.message)}.</p>
+    </div>`;
+  }
+}
+window.__bootObservatory = boot;
+if(!window.RD_DEFER) boot();
+</script>
+</body>
+</html>

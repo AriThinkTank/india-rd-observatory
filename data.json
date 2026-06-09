@@ -1,0 +1,420 @@
+{
+  "meta": {
+    "title": "India R&D Observatory",
+    "subtitle": "A sourced, comparative tracker of research & development investment in India",
+    "schema_version": "1.0.0",
+    "data_version": "2026.06.09",
+    "last_updated": "2026-06-09",
+    "maintainer": "",
+    "license": "Data compiled from public sources listed in `sources`. Each datum links to its origin for verification.",
+    "fx_assumption": "Where rupee figures are converted to US$, an indicative rate of INR 83 = US$ 1 is used unless a source states its own conversion. 1 crore = 10 million; 1 lakh crore = 10 billion = INR 1 trillion.",
+    "currency_note": "Figures are kept in the currency reported by the source. R&D-intensity ratios (R&D as % of GDP / sales / profit) are currency-neutral. Cross-currency totals are avoided; comparisons use either ratios or each source's own currency.",
+    "important_caveats": [
+      "India's official GERD series (DST/NSTMIS) carries a multi-year lag. The latest firm official figure is for 2020-21 (GERD 0.64% of GDP). Figures of ~0.65% quoted in 2025-26 commentary are estimates/rounding, not a newer official survey.",
+      "Country R&D-intensity comparators are mostly 2022-2023 (OECD MSTI / NSF NCSES), while India's official figure is 2020-21. The gap is structural and stable over two decades, so the comparison remains valid, but the years are not identical and are labelled per datum.",
+      "Company R&D-intensity figures (% of sales/turnover) draw on the EU JRC Industrial R&D Scoreboard and analyses by Naushad Forbes; they reflect specific reference years (mostly FY2021 and FY2023-25) and are labelled accordingly.",
+      "Researcher density (researchers per million) for India is an approximate UNESCO/World Bank/DST figure (~260, 2020) and varies slightly by source and year.",
+      "Government-programme outlays are total approved/announced corpus over the stated multi-year period, not annual spend, and not all are R&D in the narrow GERD sense (e.g. semiconductor incentives are largely capex subsidies). This is flagged per programme."
+    ]
+  },
+
+  "sources": {
+    "dst_glance_2022_23": {
+      "title": "Research & Development Statistics at a Glance 2022-23",
+      "publisher": "Department of Science & Technology (NSTMIS), Government of India",
+      "year": "2024",
+      "url": "https://dst.gov.in/sites/default/files/Updated%20RD%20Statistics%20at%20a%20Glance%202022-23.pdf",
+      "type": "Government of India"
+    },
+    "dst_glance_2019_20": {
+      "title": "R&D Statistics at a Glance 2019-20",
+      "publisher": "Department of Science & Technology (NSTMIS), Government of India",
+      "year": "2020",
+      "url": "https://dst.gov.in/sites/default/files/R&D%20Statistics%20at%20a%20Glance%202019-20.pdf",
+      "type": "Government of India"
+    },
+    "pib_rd_2026": {
+      "title": "Parliament Question: R&D Investment in India",
+      "publisher": "Press Information Bureau, Government of India",
+      "year": "2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2153547&reg=3&lang=2",
+      "type": "Government of India"
+    },
+    "worldbank_gerd_in": {
+      "title": "Research and development expenditure (% of GDP) — India",
+      "publisher": "World Bank / UNESCO Institute for Statistics",
+      "year": "2025",
+      "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=IN",
+      "type": "International organisation"
+    },
+    "oecd_msti_2025": {
+      "title": "R&D spending growth slows in OECD, surges in China (MSTI data insight)",
+      "publisher": "OECD",
+      "year": "2025",
+      "url": "https://www.oecd.org/en/data/insights/statistical-releases/2025/03/rd-spending-growth-slows-in-oecd-surges-in-china-government-support-for-energy-and-defence-rd-rises-sharply.html",
+      "type": "International organisation"
+    },
+    "ssti_oecd_2023": {
+      "title": "Useful Stats: An international comparison of R&D expenditures (OECD 2023 data)",
+      "publisher": "SSTI",
+      "year": "2025",
+      "url": "https://ssti.org/blog/useful-stats-international-comparison-rd-expenditures",
+      "type": "Civil society / analysis"
+    },
+    "nsf_ncses_2025": {
+      "title": "The State of U.S. Science & Engineering 2025 — Global R&D and International Comparisons",
+      "publisher": "U.S. National Science Foundation, National Center for Science and Engineering Statistics (NCSES), based on OECD MSTI",
+      "year": "2025",
+      "url": "https://ncses.nsf.gov/pubs/nsb20257/global-r-d-and-international-comparisons-2",
+      "type": "Government / International organisation"
+    },
+    "visualcapitalist_rd_2025": {
+      "title": "Visualizing R&D Investment by Country (OECD 2023 data)",
+      "publisher": "Visual Capitalist (citing OECD)",
+      "year": "2025",
+      "url": "https://www.visualcapitalist.com/rd-investment-by-country/",
+      "type": "Analysis (cites OECD)"
+    },
+    "jrc_scoreboard_2025": {
+      "title": "The 2025 EU Industrial R&D Investment Scoreboard",
+      "publisher": "European Commission, Joint Research Centre (JRC)",
+      "year": "2025",
+      "url": "https://iri.jrc.ec.europa.eu/scoreboard/2025-eu-industrial-rd-investment-scoreboard",
+      "type": "International organisation"
+    },
+    "jrc_scoreboard_2024": {
+      "title": "The 2024 EU Industrial R&D Investment Scoreboard",
+      "publisher": "European Commission, Joint Research Centre (JRC)",
+      "year": "2024",
+      "url": "https://iri.jrc.ec.europa.eu/scoreboard/2024-eu-industrial-rd-investment-scoreboard",
+      "type": "International organisation"
+    },
+    "forbes_urbanomics": {
+      "title": "India's private sector and R&D (drawing on Naushad Forbes' benchmarking of top firms, EU Scoreboard top-2500)",
+      "publisher": "Urbanomics (Gulzar Natarajan), summarising Naushad Forbes / Business Standard",
+      "year": "2023",
+      "url": "https://urbanomics.substack.com/p/indias-private-sector-and-r-and-d",
+      "type": "Civil society / analysis"
+    },
+    "careedge_2026": {
+      "title": "India's R&D expenditure low at 0.6-0.7% of GDP, should be raised to 2%",
+      "publisher": "CareEdge Ratings (reported by Business Today)",
+      "year": "2026",
+      "url": "https://www.businesstoday.in/latest/economy/story/indias-rd-expenditure-low-at-0-6-0-7-of-gdp-should-be-raised-to-2-careedge-532481-2026-05-20",
+      "type": "Civil society / analysis"
+    },
+    "bs_india_inc_2026": {
+      "title": "In pursuit of profit, India Inc slows R&D as innovation takes back seat (BS1000 analysis, FY25)",
+      "publisher": "Business Standard",
+      "year": "2026",
+      "url": "https://www.business-standard.com/specials/supplements/in-pursuit-of-profit-india-inc-slows-r-d-as-innovation-takes-back-seat-126031500582_1.html",
+      "type": "Civil society / analysis"
+    },
+    "bs_rd_sales_2019": {
+      "title": "R&D spends rise for India Inc but still a fraction of net sales",
+      "publisher": "Business Standard",
+      "year": "2019",
+      "url": "https://www.business-standard.com/article/companies/r-d-spends-rise-for-india-inc-but-still-a-fraction-of-net-sales-119102800477_1.html",
+      "type": "Civil society / analysis"
+    },
+    "anrf_act_pib": {
+      "title": "Parliament Question: Aims of Anusandhan National Research Foundation",
+      "publisher": "Press Information Bureau, Government of India",
+      "year": "2024",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2085535&reg=3&lang=2",
+      "type": "Government of India"
+    },
+    "rdi_cabinet_pib": {
+      "title": "Parliament Question: National Research Foundation (RDI Scheme ₹1 lakh crore, FY25-26 ₹20,000 cr)",
+      "publisher": "Press Information Bureau, Government of India",
+      "year": "2025",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198309&reg=3&lang=1",
+      "type": "Government of India"
+    },
+    "rdi_fund_anrf": {
+      "title": "Research, Development and Innovation (RDI) Fund — official portal",
+      "publisher": "Department of Science & Technology / ANRF, Government of India",
+      "year": "2025",
+      "url": "https://rdifund.anrf.gov.in/",
+      "type": "Government of India"
+    },
+    "anrf_dst": {
+      "title": "Anusandhan National Research Foundation (ANRF) — overview",
+      "publisher": "Department of Science & Technology, Government of India",
+      "year": "2024",
+      "url": "https://dst.gov.in/anusandhan-national-research-foundation-anrf",
+      "type": "Government of India"
+    },
+    "nqm_dst": {
+      "title": "National Quantum Mission (NQM) — overview",
+      "publisher": "Department of Science & Technology, Government of India",
+      "year": "2023",
+      "url": "https://dst.gov.in/national-quantum-mission-nqm",
+      "type": "Government of India"
+    },
+    "ism_gov": {
+      "title": "SemiconIndia / India Semiconductor Mission — about",
+      "publisher": "India Semiconductor Mission (MeitY), Government of India",
+      "year": "2024",
+      "url": "https://ism.gov.in/about-semiconindia",
+      "type": "Government of India"
+    },
+    "es_2025_26_gii": {
+      "title": "India's innovation performance & GII rank 38th in 2025 (Economic Survey 2025-26)",
+      "publisher": "Press Information Bureau / Economic Survey 2025-26, Government of India",
+      "year": "2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219992&reg=3&lang=2",
+      "type": "Government of India"
+    },
+    "unesco_researchers": {
+      "title": "Researchers per million inhabitants (UNESCO Science Report 2021)",
+      "publisher": "UNESCO Institute for Statistics",
+      "year": "2021",
+      "url": "https://www.unesco.org/reports/science/2021/en/dataviz/researchers-million-habitants",
+      "type": "International organisation"
+    },
+    "wipo_gii_india": {
+      "title": "India ranking in the Global Innovation Index 2025",
+      "publisher": "World Intellectual Property Organization (WIPO)",
+      "year": "2025",
+      "url": "https://www.wipo.int/gii-ranking/en/india",
+      "type": "International organisation"
+    }
+  },
+
+  "headline_indicators": [
+    { "id": "gerd_pct_gdp", "label": "India GERD, % of GDP", "value": "0.64%", "year": "2020-21", "context": "National target is 2%. Below global average (2.7% OECD).", "source": "dst_glance_2022_23", "tone": "low" },
+    { "id": "private_share", "label": "Private sector share of R&D", "value": "~36%", "year": "2020-21", "context": "~75% in the US and China. India's R&D is government-led.", "source": "dst_glance_2022_23", "tone": "low" },
+    { "id": "researchers", "label": "Researchers per million", "value": "~260", "year": "2020", "context": "South Korea ~8,700; the US ~4,800; China ~1,800.", "source": "unesco_researchers", "tone": "low" },
+    { "id": "gii_rank", "label": "Global Innovation Index rank", "value": "38th", "year": "2025", "context": "Up from 66th in 2019; leads lower-middle-income economies.", "source": "es_2025_26_gii", "tone": "mixed" }
+  ],
+
+  "national_gerd": {
+    "description": "Gross Expenditure on R&D (GERD) for India: absolute (₹ crore), share of GDP, and PPP$. Official series from DST/NSTMIS, which lags by several years.",
+    "series": [
+      { "year": "2010-11", "gerd_cr": 60196.75, "pct_gdp": null, "source": "dst_glance_2022_23" },
+      { "year": "2017-18", "gerd_cr": null, "pct_gdp": 0.70, "ppp_bn": 63.2, "source": "dst_glance_2019_20" },
+      { "year": "2018-19", "gerd_cr": 123847.70, "pct_gdp": 0.66, "source": "pib_rd_2026" },
+      { "year": "2019-20", "gerd_cr": null, "pct_gdp": 0.66, "source": "pib_rd_2026" },
+      { "year": "2020-21", "gerd_cr": 127380.96, "pct_gdp": 0.64, "ppp_bn": 57.9, "source": "dst_glance_2022_23" }
+    ],
+    "target_pct_gdp": 2.0,
+    "world_share_pct": { "value": 3.1, "year": "2018", "note": "India's share of world GERD (UNESCO Science Report 2021).", "source": "dst_glance_2022_23" }
+  },
+
+  "gerd_composition": {
+    "description": "Who performs/funds India's R&D, by sector, 2020-21. Government-dominated, unlike advanced economies.",
+    "year": "2020-21",
+    "source": "dst_glance_2022_23",
+    "shares": [
+      { "sector": "Central Government", "pct": 43.7, "group": "government" },
+      { "sector": "Higher Education", "pct": 8.8, "group": "government" },
+      { "sector": "State Governments", "pct": 6.7, "group": "government" },
+      { "sector": "Public Sector Industry", "pct": 4.4, "group": "government" },
+      { "sector": "Private Sector Industry", "pct": 36.4, "group": "private" }
+    ],
+    "derived": {
+      "government_total_pct": 63.6,
+      "private_industry_pct": 36.4,
+      "business_enterprise_pct": 40.8,
+      "note": "Government total = Central + State + Higher Education + Public Sector Industry (43.7+6.7+8.8+4.4). 'Business enterprise' in OECD terms ≈ Private Sector Industry + Public Sector Industry = 40.8%."
+    }
+  },
+
+  "agency_shares": {
+    "description": "Share of central government R&D expenditure across the 12 major scientific agencies, 2020-21 — heavily concentrated in strategic/mission agencies (defence, space, atomic energy).",
+    "year": "2020-21",
+    "source": "dst_glance_2022_23",
+    "shares": [
+      { "agency": "DRDO (Defence R&D)", "pct": 30.7 },
+      { "agency": "DOS (Space)", "pct": 18.4 },
+      { "agency": "ICAR (Agriculture)", "pct": 12.4 },
+      { "agency": "DAE (Atomic Energy)", "pct": 11.4 },
+      { "agency": "CSIR (Scientific & Industrial)", "pct": 8.2 },
+      { "agency": "DST (Science & Technology)", "pct": 6.8 },
+      { "agency": "DBT (Biotechnology)", "pct": 4.4 },
+      { "agency": "ICMR (Medical)", "pct": 3.1 },
+      { "agency": "MeitY (Electronics & IT)", "pct": 2.2 },
+      { "agency": "MoES (Earth Sciences)", "pct": 1.5 }
+    ]
+  },
+
+  "country_comparison": {
+    "description": "R&D intensity (GERD as % of GDP) and structure across leading economies. India's figure is 2020-21 (DST); comparators are 2022-2023 (OECD/NCSES). Years labelled per row.",
+    "rows": [
+      { "country": "Israel", "pct_gdp": 6.3, "year": "2023", "business_share_pct": 92, "researchers_per_million": 8342, "researchers_year": "2020", "is_india": false, "source": "oecd_msti_2025" },
+      { "country": "South Korea", "pct_gdp": 5.0, "year": "2023", "business_share_pct": 79, "researchers_per_million": 8714, "researchers_year": "2020", "is_india": false, "source": "oecd_msti_2025" },
+      { "country": "Taiwan", "pct_gdp": 4.0, "year": "2023", "business_share_pct": null, "researchers_per_million": null, "researchers_year": null, "is_india": false, "source": "nsf_ncses_2025" },
+      { "country": "Sweden", "pct_gdp": 3.6, "year": "2023", "business_share_pct": null, "researchers_per_million": 7930, "researchers_year": "2020", "is_india": false, "source": "ssti_oecd_2023" },
+      { "country": "United States", "pct_gdp": 3.45, "year": "2023", "business_share_pct": 78, "researchers_per_million": 4800, "researchers_year": "2020", "is_india": false, "source": "ssti_oecd_2023" },
+      { "country": "Japan", "pct_gdp": 3.44, "year": "2023", "business_share_pct": 79, "researchers_per_million": 5630, "researchers_year": "2020", "is_india": false, "source": "ssti_oecd_2023" },
+      { "country": "Germany", "pct_gdp": 3.1, "year": "2022", "business_share_pct": 66, "researchers_per_million": 5787, "researchers_year": "2020", "is_india": false, "source": "nsf_ncses_2025" },
+      { "country": "China", "pct_gdp": 2.4, "year": "2023", "business_share_pct": 78, "researchers_per_million": 1800, "researchers_year": "2020", "is_india": false, "source": "oecd_msti_2025" },
+      { "country": "OECD average", "pct_gdp": 2.7, "year": "2023", "business_share_pct": null, "researchers_per_million": null, "researchers_year": null, "is_india": false, "source": "oecd_msti_2025" },
+      { "country": "EU-27", "pct_gdp": 2.1, "year": "2023", "business_share_pct": 66, "researchers_per_million": null, "researchers_year": null, "is_india": false, "source": "oecd_msti_2025" },
+      { "country": "India", "pct_gdp": 0.64, "year": "2020-21", "business_share_pct": 36, "researchers_per_million": 260, "researchers_year": "2020", "is_india": true, "source": "dst_glance_2022_23" }
+    ],
+    "global_totals": {
+      "world_rd_usd_tn_2023": 2.8,
+      "us_gerd_usd_bn_2023": 823.4,
+      "china_gerd_usd_bn_2023": 723,
+      "regional_share_2023": { "Asia": 46, "North America": 29, "Europe": 21, "Rest": 4 },
+      "source": "visualcapitalist_rd_2025"
+    }
+  },
+
+  "corporate_gap": {
+    "description": "The central finding: Indian firms invest little in R&D relative to their sales and profits, and far below global sector norms.",
+    "headline": {
+      "india_firms_inhouse_rd_pct_gdp": 0.3,
+      "world_average_inhouse_rd_pct_gdp": 1.5,
+      "year": "2021",
+      "note": "Indian firms invest ~0.3% of GDP in in-house R&D versus a world average of ~1.5% (5x lower).",
+      "source": "forbes_urbanomics"
+    },
+    "top10_nonfinancial_2021": {
+      "description": "India's top 10 non-financial firms, 2021: very high profitability, near-absent R&D.",
+      "total_sales_usd_bn": 276.9,
+      "total_profit_usd_bn": 43.3,
+      "total_rd_usd_bn": 0.95,
+      "rd_as_pct_of_sales": 0.34,
+      "rd_as_pct_of_profit": 2.19,
+      "calc_note": "rd_as_pct_of_sales = 0.95 / 276.9 = 0.34%. rd_as_pct_of_profit = 0.95 / 43.3 = 2.19%. Computed from source figures.",
+      "context": "Despite the second-highest profit-to-sales ratio among the world's five largest economies — nearly double China, Japan and Germany — these firms spent under US$1bn on R&D.",
+      "source": "forbes_urbanomics"
+    },
+    "sector_intensity": {
+      "description": "R&D as % of turnover/sales: leading Indian firms vs the global sector average (EU Scoreboard top-2500 / global benchmarks). India trails every sector.",
+      "unit": "% of turnover (sales)",
+      "rows": [
+        { "sector": "Software / IT", "india_pct": 1.0, "world_pct": 14.0, "india_firms": "TCS, Infosys, HCL", "year": "2021", "source": "forbes_urbanomics" },
+        { "sector": "Automotive", "india_pct": 3.8, "world_pct": 4.8, "india_firms": "Tata Motors, M&M, Bajaj, TVS (incl. JLR)", "year": "2021", "note": "Drops to ~1% if Tata Motors' UK subsidiary JLR is excluded.", "source": "forbes_urbanomics" },
+        { "sector": "Pharmaceuticals", "india_pct": 6.0, "world_pct": 17.0, "india_firms": "Sun, Dr Reddy's, Aurobindo, Lupin, Cipla", "year": "2021", "note": "Highest among Indian sectors, but global pharma is far larger: top-20 global pharma avg turnover ~US$45bn vs ~US$3bn for India's top 5.", "source": "forbes_urbanomics" }
+      ],
+      "pharma_revenue_benchmark": {
+        "india_top_pharma_rd_pct_revenue": 6,
+        "global_top_innovator_pharma_rd_pct_revenue": 20,
+        "year": "2026",
+        "source": "careedge_2026"
+      }
+    },
+    "india_inc_trend": {
+      "description": "BS1000 analysis (Business Standard), FY25: corporate R&D hit a decadal low as a share of sales; R&D grew slower than sales and profits.",
+      "year": "FY25",
+      "rd_concentration_top3_sectors_pct": 63,
+      "top3_sectors": ["Pharmaceuticals", "Automotive (incl. ancillaries)", "IT services"],
+      "pharma_sample": {
+        "rd_spend_cr_fy25": 13123.8,
+        "rd_cagr_10yr_pct": 6.6,
+        "sales_cagr_10yr_pct": 9.0,
+        "profit_cagr_10yr_pct": 11.5,
+        "interpretation": "R&D (6.6% CAGR) grew slower than net sales (9%) and net profit (11.5%) over a decade — so R&D as a share of sales fell even for India's biggest R&D-spending sector."
+      },
+      "source": "bs_india_inc_2026"
+    },
+    "top_spenders_india": {
+      "description": "Illustrative: India's largest corporate R&D spenders are concentrated and modest as a share of sales. Tata Motors leads, largely via its UK subsidiary JLR.",
+      "rows": [
+        { "company": "Tata Motors", "rd_cr": 4224.6, "year": "FY19", "rd_pct_sales": 1.4, "note": "~half of the BS sample's total R&D; mostly JLR (UK).", "source": "bs_rd_sales_2019" }
+      ],
+      "note": "Detailed, current company-by-company R&D (₹ crore and % of sales) is best drawn from company annual reports or CMIE Prowess; this section is intentionally extensible — add rows as verified."
+    }
+  },
+
+  "global_corporate_context": {
+    "description": "Scale of global corporate R&D for context (EU JRC Industrial R&D Scoreboard). India has no firm in the global top tier of R&D investors.",
+    "scoreboard_2025": {
+      "ref_year": "2024",
+      "top2000_rd_eur_bn": 1446,
+      "covers_pct_global_business_rd": 90,
+      "country_counts": { "United States": 674, "China": 525, "EU": 318, "Japan": 192, "Rest of world": 291 },
+      "country_rd_share_pct": { "United States": 47.1, "China": 16.1, "EU": 16.2, "Japan": 7.8, "Rest of world": 12.9 },
+      "top5_companies": ["Amazon", "Alphabet", "Meta", "Microsoft", "Apple"],
+      "top5_share_pct": 15,
+      "four_sectors_share_pct": 80,
+      "four_sectors": ["ICT software", "ICT hardware", "Health industries", "Automotive"],
+      "amazon_rd_eur_bn": 65,
+      "source": "jrc_scoreboard_2025"
+    }
+  },
+
+  "government_programmes": {
+    "description": "Major Government of India R&D / innovation programmes by scale, type and focus. Outlays are total approved corpus over the stated period (not annual). Type distinguishes research grants vs repayable/patient capital vs manufacturing incentives.",
+    "programmes": [
+      {
+        "name": "Anusandhan National Research Foundation (ANRF)",
+        "agency": "DST",
+        "outlay_cr": 50000,
+        "period": "2023-2028",
+        "type": "Apex research funding body (grants + leveraged funds)",
+        "govt_budgetary_cr": 14000,
+        "focus": ["Basic & translational research", "Industry-academia collaboration", "University research capacity"],
+        "status": "Operational (Act in force 5 Feb 2024; subsumed SERB)",
+        "category": "research_funding",
+        "source": "anrf_act_pib",
+        "note": "₹50,000 cr target over 2023-28; only ₹14,000 cr from the central budget, the rest to be leveraged from industry, philanthropy and other sources."
+      },
+      {
+        "name": "Research, Development & Innovation (RDI) Scheme",
+        "agency": "DST / ANRF (Special Purpose Fund)",
+        "outlay_cr": 100000,
+        "period": "2025-2031 (6 years)",
+        "type": "Patient capital — low-interest long-term loans / equity to private sector (NOT grants)",
+        "fy26_allocation_cr": 20000,
+        "focus": ["Sunrise & strategic sectors", "Deep-tech", "High-TRL (TRL 4+) translation & scaling", "Acquisition of critical technologies"],
+        "status": "Approved 1 Jul 2025; Fund launched at ESTIC, 3 Nov 2025",
+        "category": "private_capital",
+        "source": "rdi_cabinet_pib",
+        "note": "Aims to crowd in private R&D via repayable patient capital through second-level fund managers; ₹20,000 cr earmarked for FY2025-26."
+      },
+      {
+        "name": "India Semiconductor Mission / Semicon India",
+        "agency": "MeitY",
+        "outlay_cr": 76000,
+        "period": "2021 onwards",
+        "type": "Manufacturing & design incentives (capex subsidy, ~50% of project cost)",
+        "focus": ["Fabs", "Display fabs", "ATMP / OSAT packaging", "Compound semiconductors", "Chip design (DLI)"],
+        "status": "10 projects approved, ~₹1.6 lakh cr committed across 6 states",
+        "category": "manufacturing_incentive",
+        "source": "ism_gov",
+        "note": "Largely a manufacturing-capex incentive rather than GERD-style R&D; included for ecosystem completeness. A dedicated Design-Linked Incentive supports chip design R&D."
+      },
+      {
+        "name": "National Quantum Mission (NQM)",
+        "agency": "DST",
+        "outlay_cr": 6003.65,
+        "period": "2023-24 to 2030-31 (8 years)",
+        "type": "Mission-mode R&D (thematic hubs)",
+        "focus": ["Quantum computing (50-1000 qubits)", "Quantum communication", "Quantum sensing & metrology", "Quantum materials & devices"],
+        "status": "Operational; 4 Thematic Hubs (IISc, IIT Madras, IIT Bombay, IIT Delhi)",
+        "category": "mission_rd",
+        "source": "nqm_dst",
+        "note": "Approved 19 Apr 2023."
+      },
+      {
+        "name": "Production Linked Incentive (PLI) Schemes",
+        "agency": "Multiple ministries",
+        "outlay_cr": null,
+        "period": "2020 onwards",
+        "type": "Production-linked manufacturing incentive (not R&D in the GERD sense)",
+        "focus": ["Electronics", "Pharma", "Auto & auto components", "14 sectors"],
+        "status": "Investments over ₹2 lakh cr attracted; ~12.6 lakh jobs (Economic Survey 2025-26)",
+        "category": "manufacturing_incentive",
+        "source": "es_2025_26_gii",
+        "note": "Manufacturing incentive; included as innovation-ecosystem context, not as R&D spend."
+      }
+    ]
+  },
+
+  "innovation_output": {
+    "description": "India's innovation outputs and human capital — improving in rankings and IP filings, but thin on a per-capita and depth basis.",
+    "indicators": [
+      { "metric": "Global Innovation Index rank", "value": "38", "of": "~130+ economies", "year": "2025", "trend": "Up from 66th (2019)", "source": "es_2025_26_gii" },
+      { "metric": "Global rank — patent filings", "value": "6th", "year": "2024", "source": "es_2025_26_gii" },
+      { "metric": "Global rank — trademark filings", "value": "4th", "year": "2024", "source": "es_2025_26_gii" },
+      { "metric": "Global rank — industrial designs", "value": "7th", "year": "2024", "source": "es_2025_26_gii" },
+      { "metric": "Researchers per million (FTE)", "value": "~260", "year": "2020", "comparison": "Korea ~8,700; US ~4,800; China ~1,800", "source": "unesco_researchers" },
+      { "metric": "Top global innovation clusters", "value": "Bengaluru & Delhi in top 50", "year": "2025", "source": "es_2025_26_gii" }
+    ]
+  }
+}
