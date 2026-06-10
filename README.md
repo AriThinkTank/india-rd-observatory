@@ -31,16 +31,20 @@ README.md                  This file
 
 ---
 
-## The eight sections
+## The ten sections
 
 1. **Overview** — the headline gap, on a calibrated R&D-intensity spectrum.
-2. **National R&D** — GERD over time (₹ crore and % of GDP) vs the 2% target.
+2. **National R&D** — GERD over time (₹ crore and % of GDP) vs the 2% target, with an auto-computed "what changed" badge.
 3. **Who funds & performs** — government-vs-private split; the 12 science agencies.
 4. **Global comparison** — R&D intensity, business share, researcher density.
-5. **The corporate gap** — Indian firms' R&D vs their sales/profit and vs world sector norms.
-6. **Government programmes** — ANRF, the ₹1 lakh crore RDI scheme, quantum and semiconductor missions, by scale and instrument type.
-7. **Innovation output** — GII rank, IP filings, human capital.
-8. **Sources & method** — every citation, the assumptions, and the export buttons.
+5. **The corporate gap** — top R&D spenders, R&D vs sales/profit growth, and the global concentration of corporate R&D.
+6. **Sectors & deep tech** — R&D intensity vs the global average by sector, and a deep-tech spotlight (aerospace & defence, software/semiconductors, pharma).
+7. **India as an R&D hub** — MNC R&D performed inside India vs domestic corporate R&D, and who patents in India.
+8. **Government programmes** — ANRF, the ₹1 lakh crore RDI scheme, quantum and semiconductor missions, by scale and instrument type.
+9. **Innovation output** — GII rank, IP filings, human capital.
+10. **Sources & method** — every citation, the assumptions, and the export buttons.
+
+Every chart carries a short **key-takeaway** line (editable in `data.json` under `meta.takeaways`).
 
 Each chart uses a consistent visual code: **India = amber**, **global comparators
 = teal/slate**, **the investment gap = coral**.
@@ -160,8 +164,8 @@ The dashboard draws only on primary and reputable secondary sources — Indian
 government (DST/NSTMIS R&D Statistics, PIB, Economic Survey, ANRF, ISM),
 international organisations (OECD MSTI, UNESCO Institute for Statistics, WIPO,
 EU JRC Industrial R&D Scoreboard, US NSF NCSES), and named civil-society /
-analytical work (CareEdge, Business Standard's BS1000 analysis, Naushad Forbes'
-benchmarking). Wikipedia and exam-prep sites are deliberately excluded. The full,
+analytical work (the **CTIER Handbook on Technology and Innovation in India 2025**,
+CareEdge, Business Standard's BS1000 analysis, Naushad Forbes' benchmarking). Wikipedia and exam-prep sites are deliberately excluded. The full,
 linked list is in `data.json` under `sources` and rendered in section 07.
 
 ## Assumptions & caveats

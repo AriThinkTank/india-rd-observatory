@@ -3,8 +3,8 @@
     "title": "India R&D Observatory",
     "subtitle": "A sourced, comparative tracker of research & development investment in India",
     "schema_version": "1.0.0",
-    "data_version": "2026.06.09",
-    "last_updated": "2026-06-09",
+    "data_version": "2026.06.10",
+    "last_updated": "2026-06-10",
     "maintainer": "",
     "license": "Data compiled from public sources listed in `sources`. Each datum links to its origin for verification.",
     "fx_assumption": "Where rupee figures are converted to US$, an indicative rate of INR 83 = US$ 1 is used unless a source states its own conversion. 1 crore = 10 million; 1 lakh crore = 10 billion = INR 1 trillion.",
@@ -14,10 +14,27 @@
       "Country R&D-intensity comparators are mostly 2022-2023 (OECD MSTI / NSF NCSES), while India's official figure is 2020-21. The gap is structural and stable over two decades, so the comparison remains valid, but the years are not identical and are labelled per datum.",
       "Company R&D-intensity figures (% of sales/turnover) draw on the EU JRC Industrial R&D Scoreboard and analyses by Naushad Forbes; they reflect specific reference years (mostly FY2021 and FY2023-25) and are labelled accordingly.",
       "Researcher density (researchers per million) for India is an approximate UNESCO/World Bank/DST figure (~260, 2020) and varies slightly by source and year.",
-      "Government-programme outlays are total approved/announced corpus over the stated multi-year period, not annual spend, and not all are R&D in the narrow GERD sense (e.g. semiconductor incentives are largely capex subsidies). This is flagged per programme."
-    ]
+      "Government-programme outlays are total approved/announced corpus over the stated multi-year period, not annual spend, and not all are R&D in the narrow GERD sense (e.g. semiconductor incentives are largely capex subsidies). This is flagged per programme.",
+      "Company-level R&D, sector intensities, the MNC R&D-hub estimate and patent counts are from the CTIER Handbook 2025 (mostly reference year 2022-23, sourced from company annual reports, Prowess/ACE Equity, the EU JRC Scoreboard, MCA and XLSCOUT). Per-company multi-year revenue-vs-R&D trajectories are not yet included; the data model has an extensible slot (top_rd_spenders.rows) to add them from annual reports as you compile them."
+    ],
+    "takeaways": {
+      "c_gerd": "GERD has more than doubled in rupees since 2010-11, but as a share of GDP it has flatlined near 0.65% — growth has merely kept pace with the economy, not outrun it.",
+      "c_target": "At 0.64%, India is less than a third of the way to its own 2% target — a goal first set over a decade ago and still distant.",
+      "c_comp": "Roughly two-thirds of India's R&D is government-funded. In the US, China and Korea the split is reversed, with business funding ~75-80%.",
+      "c_agency": "Public R&D is concentrated in strategic mission agencies — defence (DRDO), space and atomic energy alone are over half of central R&D, leaving less for open scientific research.",
+      "c_country": "India's R&D intensity (0.64%) is the lowest in this set — below the OECD average several times over, and a fraction of leaders like Israel (6.3%) and Korea (5.0%).",
+      "c_bshare": "India is an outlier on structure: business funds only ~36% of R&D versus ~78% in the US and China. Closing the gap is mainly a private-sector problem.",
+      "c_res": "India has ~260 researchers per million people — an order of magnitude below Korea (~8,700) and the US (~4,800). The talent base, not just the money, is thin.",
+      "c_sectorcard": "India beats the global R&D-intensity average in only a few sectors — aerospace & defence and (seed-driven) food — and falls furthest behind in the two highest-R&D global sectors: software and pharma.",
+      "c_topspenders": "Corporate R&D is highly concentrated: the top 10 firms are ~44% of all top-100 R&D, led by Reliance, Tata Motors and HAL, with pharma supplying five of the top ten.",
+      "c_mnc": "Foreign firms perform an estimated ~US$15bn of R&D inside India — about 2.6x what India's entire top-100 listed firms spend. India is the world's R&D back-office more than its own R&D investor.",
+      "c_patents": "Foreign firms dominate patenting in India: the top-10 non-resident patentees (4,195 grants) more than double the top-10 residents (1,799); Qualcomm alone out-patents India's top three domestic filers combined.",
+      "c_sector": "Indian firms trail the world R&D-intensity average in every major sector shown — most dramatically in software (1% vs 14%).",
+      "c_cagr": "Over a decade, R&D spending grew slower (6.6%) than both sales (9%) and profits (11.5%) — so even India's biggest R&D sector spends a shrinking share of a growing business on research.",
+      "c_global2000": "The US alone is ~47% of the world's top-2,000 corporate R&D; no Indian firm makes the global top tier.",
+      "c_prog": "New instruments are sizeable on paper, but the largest (RDI, semiconductors) are loans and manufacturing incentives rather than direct research grants — and outlays are multi-year corpus, not annual spend."
+    }
   },
-
   "sources": {
     "dst_glance_2022_23": {
       "title": "Research & Development Statistics at a Glance 2022-23",
@@ -179,39 +196,127 @@
       "year": "2025",
       "url": "https://www.wipo.int/gii-ranking/en/india",
       "type": "International organisation"
+    },
+    "ctier_2025": {
+      "title": "CTIER Handbook: Technology and Innovation in India 2025",
+      "publisher": "Centre for Technology, Innovation and Economic Research (CTIER)",
+      "year": "2025",
+      "url": "https://ctier.org/",
+      "type": "Civil society / analysis"
     }
   },
-
   "headline_indicators": [
-    { "id": "gerd_pct_gdp", "label": "India GERD, % of GDP", "value": "0.64%", "year": "2020-21", "context": "National target is 2%. Below global average (2.7% OECD).", "source": "dst_glance_2022_23", "tone": "low" },
-    { "id": "private_share", "label": "Private sector share of R&D", "value": "~36%", "year": "2020-21", "context": "~75% in the US and China. India's R&D is government-led.", "source": "dst_glance_2022_23", "tone": "low" },
-    { "id": "researchers", "label": "Researchers per million", "value": "~260", "year": "2020", "context": "South Korea ~8,700; the US ~4,800; China ~1,800.", "source": "unesco_researchers", "tone": "low" },
-    { "id": "gii_rank", "label": "Global Innovation Index rank", "value": "38th", "year": "2025", "context": "Up from 66th in 2019; leads lower-middle-income economies.", "source": "es_2025_26_gii", "tone": "mixed" }
+    {
+      "id": "gerd_pct_gdp",
+      "label": "India GERD, % of GDP",
+      "value": "0.64%",
+      "year": "2020-21",
+      "context": "National target is 2%. Below global average (2.7% OECD).",
+      "source": "dst_glance_2022_23",
+      "tone": "low"
+    },
+    {
+      "id": "private_share",
+      "label": "Private sector share of R&D",
+      "value": "~36%",
+      "year": "2020-21",
+      "context": "~75% in the US and China. India's R&D is government-led.",
+      "source": "dst_glance_2022_23",
+      "tone": "low"
+    },
+    {
+      "id": "researchers",
+      "label": "Researchers per million",
+      "value": "~260",
+      "year": "2020",
+      "context": "South Korea ~8,700; the US ~4,800; China ~1,800.",
+      "source": "unesco_researchers",
+      "tone": "low"
+    },
+    {
+      "id": "gii_rank",
+      "label": "Global Innovation Index rank",
+      "value": "38th",
+      "year": "2025",
+      "context": "Up from 66th in 2019; leads lower-middle-income economies.",
+      "source": "es_2025_26_gii",
+      "tone": "mixed"
+    }
   ],
-
   "national_gerd": {
     "description": "Gross Expenditure on R&D (GERD) for India: absolute (₹ crore), share of GDP, and PPP$. Official series from DST/NSTMIS, which lags by several years.",
     "series": [
-      { "year": "2010-11", "gerd_cr": 60196.75, "pct_gdp": null, "source": "dst_glance_2022_23" },
-      { "year": "2017-18", "gerd_cr": null, "pct_gdp": 0.70, "ppp_bn": 63.2, "source": "dst_glance_2019_20" },
-      { "year": "2018-19", "gerd_cr": 123847.70, "pct_gdp": 0.66, "source": "pib_rd_2026" },
-      { "year": "2019-20", "gerd_cr": null, "pct_gdp": 0.66, "source": "pib_rd_2026" },
-      { "year": "2020-21", "gerd_cr": 127380.96, "pct_gdp": 0.64, "ppp_bn": 57.9, "source": "dst_glance_2022_23" }
+      {
+        "year": "2010-11",
+        "gerd_cr": 60196.75,
+        "pct_gdp": null,
+        "source": "dst_glance_2022_23"
+      },
+      {
+        "year": "2017-18",
+        "gerd_cr": null,
+        "pct_gdp": 0.7,
+        "ppp_bn": 63.2,
+        "source": "dst_glance_2019_20"
+      },
+      {
+        "year": "2018-19",
+        "gerd_cr": 123847.7,
+        "pct_gdp": 0.66,
+        "source": "pib_rd_2026"
+      },
+      {
+        "year": "2019-20",
+        "gerd_cr": null,
+        "pct_gdp": 0.66,
+        "source": "pib_rd_2026"
+      },
+      {
+        "year": "2020-21",
+        "gerd_cr": 127380.96,
+        "pct_gdp": 0.64,
+        "ppp_bn": 57.9,
+        "source": "dst_glance_2022_23"
+      }
     ],
     "target_pct_gdp": 2.0,
-    "world_share_pct": { "value": 3.1, "year": "2018", "note": "India's share of world GERD (UNESCO Science Report 2021).", "source": "dst_glance_2022_23" }
+    "world_share_pct": {
+      "value": 3.1,
+      "year": "2018",
+      "note": "India's share of world GERD (UNESCO Science Report 2021).",
+      "source": "dst_glance_2022_23"
+    }
   },
-
   "gerd_composition": {
     "description": "Who performs/funds India's R&D, by sector, 2020-21. Government-dominated, unlike advanced economies.",
     "year": "2020-21",
     "source": "dst_glance_2022_23",
     "shares": [
-      { "sector": "Central Government", "pct": 43.7, "group": "government" },
-      { "sector": "Higher Education", "pct": 8.8, "group": "government" },
-      { "sector": "State Governments", "pct": 6.7, "group": "government" },
-      { "sector": "Public Sector Industry", "pct": 4.4, "group": "government" },
-      { "sector": "Private Sector Industry", "pct": 36.4, "group": "private" }
+      {
+        "sector": "Central Government",
+        "pct": 43.7,
+        "group": "government"
+      },
+      {
+        "sector": "Higher Education",
+        "pct": 8.8,
+        "group": "government"
+      },
+      {
+        "sector": "State Governments",
+        "pct": 6.7,
+        "group": "government"
+      },
+      {
+        "sector": "Public Sector Industry",
+        "pct": 4.4,
+        "group": "government"
+      },
+      {
+        "sector": "Private Sector Industry",
+        "pct": 36.4,
+        "group": "private"
+      }
     ],
     "derived": {
       "government_total_pct": 63.6,
@@ -220,49 +325,180 @@
       "note": "Government total = Central + State + Higher Education + Public Sector Industry (43.7+6.7+8.8+4.4). 'Business enterprise' in OECD terms ≈ Private Sector Industry + Public Sector Industry = 40.8%."
     }
   },
-
   "agency_shares": {
     "description": "Share of central government R&D expenditure across the 12 major scientific agencies, 2020-21 — heavily concentrated in strategic/mission agencies (defence, space, atomic energy).",
     "year": "2020-21",
     "source": "dst_glance_2022_23",
     "shares": [
-      { "agency": "DRDO (Defence R&D)", "pct": 30.7 },
-      { "agency": "DOS (Space)", "pct": 18.4 },
-      { "agency": "ICAR (Agriculture)", "pct": 12.4 },
-      { "agency": "DAE (Atomic Energy)", "pct": 11.4 },
-      { "agency": "CSIR (Scientific & Industrial)", "pct": 8.2 },
-      { "agency": "DST (Science & Technology)", "pct": 6.8 },
-      { "agency": "DBT (Biotechnology)", "pct": 4.4 },
-      { "agency": "ICMR (Medical)", "pct": 3.1 },
-      { "agency": "MeitY (Electronics & IT)", "pct": 2.2 },
-      { "agency": "MoES (Earth Sciences)", "pct": 1.5 }
+      {
+        "agency": "DRDO (Defence R&D)",
+        "pct": 30.7
+      },
+      {
+        "agency": "DOS (Space)",
+        "pct": 18.4
+      },
+      {
+        "agency": "ICAR (Agriculture)",
+        "pct": 12.4
+      },
+      {
+        "agency": "DAE (Atomic Energy)",
+        "pct": 11.4
+      },
+      {
+        "agency": "CSIR (Scientific & Industrial)",
+        "pct": 8.2
+      },
+      {
+        "agency": "DST (Science & Technology)",
+        "pct": 6.8
+      },
+      {
+        "agency": "DBT (Biotechnology)",
+        "pct": 4.4
+      },
+      {
+        "agency": "ICMR (Medical)",
+        "pct": 3.1
+      },
+      {
+        "agency": "MeitY (Electronics & IT)",
+        "pct": 2.2
+      },
+      {
+        "agency": "MoES (Earth Sciences)",
+        "pct": 1.5
+      }
     ]
   },
-
   "country_comparison": {
     "description": "R&D intensity (GERD as % of GDP) and structure across leading economies. India's figure is 2020-21 (DST); comparators are 2022-2023 (OECD/NCSES). Years labelled per row.",
     "rows": [
-      { "country": "Israel", "pct_gdp": 6.3, "year": "2023", "business_share_pct": 92, "researchers_per_million": 8342, "researchers_year": "2020", "is_india": false, "source": "oecd_msti_2025" },
-      { "country": "South Korea", "pct_gdp": 5.0, "year": "2023", "business_share_pct": 79, "researchers_per_million": 8714, "researchers_year": "2020", "is_india": false, "source": "oecd_msti_2025" },
-      { "country": "Taiwan", "pct_gdp": 4.0, "year": "2023", "business_share_pct": null, "researchers_per_million": null, "researchers_year": null, "is_india": false, "source": "nsf_ncses_2025" },
-      { "country": "Sweden", "pct_gdp": 3.6, "year": "2023", "business_share_pct": null, "researchers_per_million": 7930, "researchers_year": "2020", "is_india": false, "source": "ssti_oecd_2023" },
-      { "country": "United States", "pct_gdp": 3.45, "year": "2023", "business_share_pct": 78, "researchers_per_million": 4800, "researchers_year": "2020", "is_india": false, "source": "ssti_oecd_2023" },
-      { "country": "Japan", "pct_gdp": 3.44, "year": "2023", "business_share_pct": 79, "researchers_per_million": 5630, "researchers_year": "2020", "is_india": false, "source": "ssti_oecd_2023" },
-      { "country": "Germany", "pct_gdp": 3.1, "year": "2022", "business_share_pct": 66, "researchers_per_million": 5787, "researchers_year": "2020", "is_india": false, "source": "nsf_ncses_2025" },
-      { "country": "China", "pct_gdp": 2.4, "year": "2023", "business_share_pct": 78, "researchers_per_million": 1800, "researchers_year": "2020", "is_india": false, "source": "oecd_msti_2025" },
-      { "country": "OECD average", "pct_gdp": 2.7, "year": "2023", "business_share_pct": null, "researchers_per_million": null, "researchers_year": null, "is_india": false, "source": "oecd_msti_2025" },
-      { "country": "EU-27", "pct_gdp": 2.1, "year": "2023", "business_share_pct": 66, "researchers_per_million": null, "researchers_year": null, "is_india": false, "source": "oecd_msti_2025" },
-      { "country": "India", "pct_gdp": 0.64, "year": "2020-21", "business_share_pct": 36, "researchers_per_million": 260, "researchers_year": "2020", "is_india": true, "source": "dst_glance_2022_23" }
+      {
+        "country": "Israel",
+        "pct_gdp": 6.3,
+        "year": "2023",
+        "business_share_pct": 92,
+        "researchers_per_million": 8342,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "oecd_msti_2025"
+      },
+      {
+        "country": "South Korea",
+        "pct_gdp": 5.0,
+        "year": "2023",
+        "business_share_pct": 79,
+        "researchers_per_million": 8714,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "oecd_msti_2025"
+      },
+      {
+        "country": "Taiwan",
+        "pct_gdp": 4.0,
+        "year": "2023",
+        "business_share_pct": null,
+        "researchers_per_million": null,
+        "researchers_year": null,
+        "is_india": false,
+        "source": "nsf_ncses_2025"
+      },
+      {
+        "country": "Sweden",
+        "pct_gdp": 3.6,
+        "year": "2023",
+        "business_share_pct": null,
+        "researchers_per_million": 7930,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "ssti_oecd_2023"
+      },
+      {
+        "country": "United States",
+        "pct_gdp": 3.45,
+        "year": "2023",
+        "business_share_pct": 78,
+        "researchers_per_million": 4800,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "ssti_oecd_2023"
+      },
+      {
+        "country": "Japan",
+        "pct_gdp": 3.44,
+        "year": "2023",
+        "business_share_pct": 79,
+        "researchers_per_million": 5630,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "ssti_oecd_2023"
+      },
+      {
+        "country": "Germany",
+        "pct_gdp": 3.1,
+        "year": "2022",
+        "business_share_pct": 66,
+        "researchers_per_million": 5787,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "nsf_ncses_2025"
+      },
+      {
+        "country": "China",
+        "pct_gdp": 2.4,
+        "year": "2023",
+        "business_share_pct": 78,
+        "researchers_per_million": 1800,
+        "researchers_year": "2020",
+        "is_india": false,
+        "source": "oecd_msti_2025"
+      },
+      {
+        "country": "OECD average",
+        "pct_gdp": 2.7,
+        "year": "2023",
+        "business_share_pct": null,
+        "researchers_per_million": null,
+        "researchers_year": null,
+        "is_india": false,
+        "source": "oecd_msti_2025"
+      },
+      {
+        "country": "EU-27",
+        "pct_gdp": 2.1,
+        "year": "2023",
+        "business_share_pct": 66,
+        "researchers_per_million": null,
+        "researchers_year": null,
+        "is_india": false,
+        "source": "oecd_msti_2025"
+      },
+      {
+        "country": "India",
+        "pct_gdp": 0.64,
+        "year": "2020-21",
+        "business_share_pct": 36,
+        "researchers_per_million": 260,
+        "researchers_year": "2020",
+        "is_india": true,
+        "source": "dst_glance_2022_23"
+      }
     ],
     "global_totals": {
       "world_rd_usd_tn_2023": 2.8,
       "us_gerd_usd_bn_2023": 823.4,
       "china_gerd_usd_bn_2023": 723,
-      "regional_share_2023": { "Asia": 46, "North America": 29, "Europe": 21, "Rest": 4 },
+      "regional_share_2023": {
+        "Asia": 46,
+        "North America": 29,
+        "Europe": 21,
+        "Rest": 4
+      },
       "source": "visualcapitalist_rd_2025"
     }
   },
-
   "corporate_gap": {
     "description": "The central finding: Indian firms invest little in R&D relative to their sales and profits, and far below global sector norms.",
     "headline": {
@@ -287,9 +523,32 @@
       "description": "R&D as % of turnover/sales: leading Indian firms vs the global sector average (EU Scoreboard top-2500 / global benchmarks). India trails every sector.",
       "unit": "% of turnover (sales)",
       "rows": [
-        { "sector": "Software / IT", "india_pct": 1.0, "world_pct": 14.0, "india_firms": "TCS, Infosys, HCL", "year": "2021", "source": "forbes_urbanomics" },
-        { "sector": "Automotive", "india_pct": 3.8, "world_pct": 4.8, "india_firms": "Tata Motors, M&M, Bajaj, TVS (incl. JLR)", "year": "2021", "note": "Drops to ~1% if Tata Motors' UK subsidiary JLR is excluded.", "source": "forbes_urbanomics" },
-        { "sector": "Pharmaceuticals", "india_pct": 6.0, "world_pct": 17.0, "india_firms": "Sun, Dr Reddy's, Aurobindo, Lupin, Cipla", "year": "2021", "note": "Highest among Indian sectors, but global pharma is far larger: top-20 global pharma avg turnover ~US$45bn vs ~US$3bn for India's top 5.", "source": "forbes_urbanomics" }
+        {
+          "sector": "Software / IT",
+          "india_pct": 1.0,
+          "world_pct": 14.0,
+          "india_firms": "TCS, Infosys, HCL",
+          "year": "2021",
+          "source": "forbes_urbanomics"
+        },
+        {
+          "sector": "Automotive",
+          "india_pct": 3.8,
+          "world_pct": 4.8,
+          "india_firms": "Tata Motors, M&M, Bajaj, TVS (incl. JLR)",
+          "year": "2021",
+          "note": "Drops to ~1% if Tata Motors' UK subsidiary JLR is excluded.",
+          "source": "forbes_urbanomics"
+        },
+        {
+          "sector": "Pharmaceuticals",
+          "india_pct": 6.0,
+          "world_pct": 17.0,
+          "india_firms": "Sun, Dr Reddy's, Aurobindo, Lupin, Cipla",
+          "year": "2021",
+          "note": "Highest among Indian sectors, but global pharma is far larger: top-20 global pharma avg turnover ~US$45bn vs ~US$3bn for India's top 5.",
+          "source": "forbes_urbanomics"
+        }
       ],
       "pharma_revenue_benchmark": {
         "india_top_pharma_rd_pct_revenue": 6,
@@ -302,7 +561,11 @@
       "description": "BS1000 analysis (Business Standard), FY25: corporate R&D hit a decadal low as a share of sales; R&D grew slower than sales and profits.",
       "year": "FY25",
       "rd_concentration_top3_sectors_pct": 63,
-      "top3_sectors": ["Pharmaceuticals", "Automotive (incl. ancillaries)", "IT services"],
+      "top3_sectors": [
+        "Pharmaceuticals",
+        "Automotive (incl. ancillaries)",
+        "IT services"
+      ],
       "pharma_sample": {
         "rd_spend_cr_fy25": 13123.8,
         "rd_cagr_10yr_pct": 6.6,
@@ -315,29 +578,57 @@
     "top_spenders_india": {
       "description": "Illustrative: India's largest corporate R&D spenders are concentrated and modest as a share of sales. Tata Motors leads, largely via its UK subsidiary JLR.",
       "rows": [
-        { "company": "Tata Motors", "rd_cr": 4224.6, "year": "FY19", "rd_pct_sales": 1.4, "note": "~half of the BS sample's total R&D; mostly JLR (UK).", "source": "bs_rd_sales_2019" }
+        {
+          "company": "Tata Motors",
+          "rd_cr": 4224.6,
+          "year": "FY19",
+          "rd_pct_sales": 1.4,
+          "note": "~half of the BS sample's total R&D; mostly JLR (UK).",
+          "source": "bs_rd_sales_2019"
+        }
       ],
       "note": "Detailed, current company-by-company R&D (₹ crore and % of sales) is best drawn from company annual reports or CMIE Prowess; this section is intentionally extensible — add rows as verified."
     }
   },
-
   "global_corporate_context": {
     "description": "Scale of global corporate R&D for context (EU JRC Industrial R&D Scoreboard). India has no firm in the global top tier of R&D investors.",
     "scoreboard_2025": {
       "ref_year": "2024",
       "top2000_rd_eur_bn": 1446,
       "covers_pct_global_business_rd": 90,
-      "country_counts": { "United States": 674, "China": 525, "EU": 318, "Japan": 192, "Rest of world": 291 },
-      "country_rd_share_pct": { "United States": 47.1, "China": 16.1, "EU": 16.2, "Japan": 7.8, "Rest of world": 12.9 },
-      "top5_companies": ["Amazon", "Alphabet", "Meta", "Microsoft", "Apple"],
+      "country_counts": {
+        "United States": 674,
+        "China": 525,
+        "EU": 318,
+        "Japan": 192,
+        "Rest of world": 291
+      },
+      "country_rd_share_pct": {
+        "United States": 47.1,
+        "China": 16.1,
+        "EU": 16.2,
+        "Japan": 7.8,
+        "Rest of world": 12.9
+      },
+      "top5_companies": [
+        "Amazon",
+        "Alphabet",
+        "Meta",
+        "Microsoft",
+        "Apple"
+      ],
       "top5_share_pct": 15,
       "four_sectors_share_pct": 80,
-      "four_sectors": ["ICT software", "ICT hardware", "Health industries", "Automotive"],
+      "four_sectors": [
+        "ICT software",
+        "ICT hardware",
+        "Health industries",
+        "Automotive"
+      ],
       "amazon_rd_eur_bn": 65,
       "source": "jrc_scoreboard_2025"
     }
   },
-
   "government_programmes": {
     "description": "Major Government of India R&D / innovation programmes by scale, type and focus. Outlays are total approved corpus over the stated period (not annual). Type distinguishes research grants vs repayable/patient capital vs manufacturing incentives.",
     "programmes": [
@@ -348,7 +639,11 @@
         "period": "2023-2028",
         "type": "Apex research funding body (grants + leveraged funds)",
         "govt_budgetary_cr": 14000,
-        "focus": ["Basic & translational research", "Industry-academia collaboration", "University research capacity"],
+        "focus": [
+          "Basic & translational research",
+          "Industry-academia collaboration",
+          "University research capacity"
+        ],
         "status": "Operational (Act in force 5 Feb 2024; subsumed SERB)",
         "category": "research_funding",
         "source": "anrf_act_pib",
@@ -361,7 +656,12 @@
         "period": "2025-2031 (6 years)",
         "type": "Patient capital — low-interest long-term loans / equity to private sector (NOT grants)",
         "fy26_allocation_cr": 20000,
-        "focus": ["Sunrise & strategic sectors", "Deep-tech", "High-TRL (TRL 4+) translation & scaling", "Acquisition of critical technologies"],
+        "focus": [
+          "Sunrise & strategic sectors",
+          "Deep-tech",
+          "High-TRL (TRL 4+) translation & scaling",
+          "Acquisition of critical technologies"
+        ],
         "status": "Approved 1 Jul 2025; Fund launched at ESTIC, 3 Nov 2025",
         "category": "private_capital",
         "source": "rdi_cabinet_pib",
@@ -373,7 +673,13 @@
         "outlay_cr": 76000,
         "period": "2021 onwards",
         "type": "Manufacturing & design incentives (capex subsidy, ~50% of project cost)",
-        "focus": ["Fabs", "Display fabs", "ATMP / OSAT packaging", "Compound semiconductors", "Chip design (DLI)"],
+        "focus": [
+          "Fabs",
+          "Display fabs",
+          "ATMP / OSAT packaging",
+          "Compound semiconductors",
+          "Chip design (DLI)"
+        ],
         "status": "10 projects approved, ~₹1.6 lakh cr committed across 6 states",
         "category": "manufacturing_incentive",
         "source": "ism_gov",
@@ -385,7 +691,12 @@
         "outlay_cr": 6003.65,
         "period": "2023-24 to 2030-31 (8 years)",
         "type": "Mission-mode R&D (thematic hubs)",
-        "focus": ["Quantum computing (50-1000 qubits)", "Quantum communication", "Quantum sensing & metrology", "Quantum materials & devices"],
+        "focus": [
+          "Quantum computing (50-1000 qubits)",
+          "Quantum communication",
+          "Quantum sensing & metrology",
+          "Quantum materials & devices"
+        ],
         "status": "Operational; 4 Thematic Hubs (IISc, IIT Madras, IIT Bombay, IIT Delhi)",
         "category": "mission_rd",
         "source": "nqm_dst",
@@ -397,7 +708,12 @@
         "outlay_cr": null,
         "period": "2020 onwards",
         "type": "Production-linked manufacturing incentive (not R&D in the GERD sense)",
-        "focus": ["Electronics", "Pharma", "Auto & auto components", "14 sectors"],
+        "focus": [
+          "Electronics",
+          "Pharma",
+          "Auto & auto components",
+          "14 sectors"
+        ],
         "status": "Investments over ₹2 lakh cr attracted; ~12.6 lakh jobs (Economic Survey 2025-26)",
         "category": "manufacturing_incentive",
         "source": "es_2025_26_gii",
@@ -405,16 +721,577 @@
       }
     ]
   },
-
   "innovation_output": {
     "description": "India's innovation outputs and human capital — improving in rankings and IP filings, but thin on a per-capita and depth basis.",
     "indicators": [
-      { "metric": "Global Innovation Index rank", "value": "38", "of": "~130+ economies", "year": "2025", "trend": "Up from 66th (2019)", "source": "es_2025_26_gii" },
-      { "metric": "Global rank — patent filings", "value": "6th", "year": "2024", "source": "es_2025_26_gii" },
-      { "metric": "Global rank — trademark filings", "value": "4th", "year": "2024", "source": "es_2025_26_gii" },
-      { "metric": "Global rank — industrial designs", "value": "7th", "year": "2024", "source": "es_2025_26_gii" },
-      { "metric": "Researchers per million (FTE)", "value": "~260", "year": "2020", "comparison": "Korea ~8,700; US ~4,800; China ~1,800", "source": "unesco_researchers" },
-      { "metric": "Top global innovation clusters", "value": "Bengaluru & Delhi in top 50", "year": "2025", "source": "es_2025_26_gii" }
+      {
+        "metric": "Global Innovation Index rank",
+        "value": "38",
+        "of": "~130+ economies",
+        "year": "2025",
+        "trend": "Up from 66th (2019)",
+        "source": "es_2025_26_gii"
+      },
+      {
+        "metric": "Global rank — patent filings",
+        "value": "6th",
+        "year": "2024",
+        "source": "es_2025_26_gii"
+      },
+      {
+        "metric": "Global rank — trademark filings",
+        "value": "4th",
+        "year": "2024",
+        "source": "es_2025_26_gii"
+      },
+      {
+        "metric": "Global rank — industrial designs",
+        "value": "7th",
+        "year": "2024",
+        "source": "es_2025_26_gii"
+      },
+      {
+        "metric": "Researchers per million (FTE)",
+        "value": "~260",
+        "year": "2020",
+        "comparison": "Korea ~8,700; US ~4,800; China ~1,800",
+        "source": "unesco_researchers"
+      },
+      {
+        "metric": "Top global innovation clusters",
+        "value": "Bengaluru & Delhi in top 50",
+        "year": "2025",
+        "source": "es_2025_26_gii"
+      }
+    ]
+  },
+  "sector_report_card": {
+    "description": "R&D intensity (R&D as % of sales) of leading Indian firms vs the Top-2500 global sector average, by sector. 'India sample average' is the mean of the five listed CTIER firms per sector. Some sectors are skewed by a single outlier (e.g. Intellect Design in software; seed firms in food).",
+    "year": "2022-23",
+    "unit": "R&D as % of sales",
+    "source": "ctier_2025",
+    "sectors": [
+      {
+        "sector": "Pharmaceuticals & Biotech",
+        "global_avg_pct": 16.2,
+        "india_sample_avg_pct": 9.66,
+        "gap_pp": -6.54,
+        "firms": [
+          {
+            "name": "Lupin",
+            "pct": 11.2
+          },
+          {
+            "name": "Mylan",
+            "pct": 11.0
+          },
+          {
+            "name": "Dr. Reddy's",
+            "pct": 10.3
+          },
+          {
+            "name": "Sun Pharma",
+            "pct": 7.9
+          },
+          {
+            "name": "Cipla",
+            "pct": 7.9
+          }
+        ]
+      },
+      {
+        "sector": "Software & Computer Services",
+        "global_avg_pct": 14.5,
+        "india_sample_avg_pct": 4.24,
+        "gap_pp": -10.26,
+        "firms": [
+          {
+            "name": "Intellect Design",
+            "pct": 17.7
+          },
+          {
+            "name": "TCS",
+            "pct": 1.3
+          },
+          {
+            "name": "HCL Tech",
+            "pct": 1.2
+          },
+          {
+            "name": "Infosys",
+            "pct": 0.5
+          },
+          {
+            "name": "Wipro",
+            "pct": 0.5
+          }
+        ]
+      },
+      {
+        "sector": "Aerospace & Defence",
+        "global_avg_pct": 4.4,
+        "india_sample_avg_pct": 5.68,
+        "gap_pp": 1.28,
+        "firms": [
+          {
+            "name": "Hindustan Aeronautics",
+            "pct": 9.3
+          },
+          {
+            "name": "Bharat Electronics",
+            "pct": 6.1
+          },
+          {
+            "name": "Bharat Dynamics",
+            "pct": 6.1
+          },
+          {
+            "name": "Tata Advanced Systems",
+            "pct": 5.7
+          },
+          {
+            "name": "Mazagon Dock",
+            "pct": 1.2
+          }
+        ]
+      },
+      {
+        "sector": "Automobiles & Parts",
+        "global_avg_pct": 4.7,
+        "india_sample_avg_pct": 2.42,
+        "gap_pp": -2.28,
+        "firms": [
+          {
+            "name": "Tata Motors",
+            "pct": 4.5
+          },
+          {
+            "name": "Mahindra & Mahindra",
+            "pct": 3.3
+          },
+          {
+            "name": "Hero MotoCorp",
+            "pct": 2.2
+          },
+          {
+            "name": "Bajaj Auto",
+            "pct": 1.4
+          },
+          {
+            "name": "Maruti Suzuki",
+            "pct": 0.7
+          }
+        ]
+      },
+      {
+        "sector": "Electronic & Electrical Equip.",
+        "global_avg_pct": 5.1,
+        "india_sample_avg_pct": 2.3,
+        "gap_pp": -2.8,
+        "firms": [
+          {
+            "name": "Secure Meters",
+            "pct": 7.3
+          },
+          {
+            "name": "Harman India",
+            "pct": 2.4
+          },
+          {
+            "name": "Havells",
+            "pct": 1.0
+          },
+          {
+            "name": "CG Power",
+            "pct": 0.5
+          },
+          {
+            "name": "Siemens",
+            "pct": 0.3
+          }
+        ]
+      },
+      {
+        "sector": "Industrial Engineering",
+        "global_avg_pct": 3.2,
+        "india_sample_avg_pct": 1.94,
+        "gap_pp": -1.26,
+        "firms": [
+          {
+            "name": "BHEL",
+            "pct": 3.0
+          },
+          {
+            "name": "Escorts Kubota",
+            "pct": 2.3
+          },
+          {
+            "name": "International Tractors",
+            "pct": 1.6
+          },
+          {
+            "name": "Schaeffler India",
+            "pct": 1.4
+          },
+          {
+            "name": "Tata Cummins",
+            "pct": 1.4
+          }
+        ]
+      },
+      {
+        "sector": "Chemicals",
+        "global_avg_pct": 2.2,
+        "india_sample_avg_pct": 2.24,
+        "gap_pp": 0.04,
+        "firms": [
+          {
+            "name": "Jain Irrigation",
+            "pct": 3.8
+          },
+          {
+            "name": "PI Industries",
+            "pct": 3.0
+          },
+          {
+            "name": "Bayer Cropscience",
+            "pct": 2.3
+          },
+          {
+            "name": "SRF",
+            "pct": 1.1
+          },
+          {
+            "name": "UPL",
+            "pct": 1.0
+          }
+        ]
+      },
+      {
+        "sector": "Food Producers",
+        "global_avg_pct": 1.2,
+        "india_sample_avg_pct": 4.76,
+        "gap_pp": 3.56,
+        "firms": [
+          {
+            "name": "Mahyco",
+            "pct": 7.4
+          },
+          {
+            "name": "Venco",
+            "pct": 6.4
+          },
+          {
+            "name": "Kaveri Seed",
+            "pct": 6.3
+          },
+          {
+            "name": "Rasi Seeds",
+            "pct": 3.4
+          },
+          {
+            "name": "Britannia",
+            "pct": 0.3
+          }
+        ]
+      },
+      {
+        "sector": "Industrial Metals & Mining",
+        "global_avg_pct": 1.6,
+        "india_sample_avg_pct": 0.77,
+        "gap_pp": -0.83,
+        "firms": [
+          {
+            "name": "Mukand",
+            "pct": 2.1
+          },
+          {
+            "name": "NALCO",
+            "pct": 1.1
+          },
+          {
+            "name": "SAIL",
+            "pct": 0.4
+          },
+          {
+            "name": "Tata Steel",
+            "pct": 0.2
+          },
+          {
+            "name": "JSW Steel",
+            "pct": 0.03
+          }
+        ]
+      },
+      {
+        "sector": "Oil & Gas",
+        "global_avg_pct": 0.3,
+        "india_sample_avg_pct": 0.28,
+        "gap_pp": -0.02,
+        "firms": [
+          {
+            "name": "Reliance",
+            "pct": 0.6
+          },
+          {
+            "name": "ONGC",
+            "pct": 0.4
+          },
+          {
+            "name": "Nayara Energy",
+            "pct": 0.2
+          },
+          {
+            "name": "IOC",
+            "pct": 0.1
+          },
+          {
+            "name": "HPCL",
+            "pct": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "top_rd_spenders": {
+    "description": "CTIER's top industrial R&D spenders in India (2022-23), R&D spend in US$ million and share of the top-100 total. Concentration is high: the top 10 are ~44% of all top-100 R&D, dominated by pharma (5 of 10) and autos.",
+    "year": "2022-23",
+    "source": "ctier_2025",
+    "top100_total_usd_mn_derived": 5813.8,
+    "derivation_note": "Top-100 total derived from rank-1 Reliance (US$377.9mn = 6.5% of top-100): 377.9 / 0.065 = ~US$5813.8mn.",
+    "rows": [
+      {
+        "rank": 1,
+        "company": "Reliance Industries",
+        "sector": "Oil & Gas",
+        "rd_usd_mn": 377.9,
+        "share_top100_pct": 6.5
+      },
+      {
+        "rank": 2,
+        "company": "Tata Motors",
+        "sector": "Automobiles & Parts",
+        "rd_usd_mn": 372.6,
+        "share_top100_pct": 6.4
+      },
+      {
+        "rank": 3,
+        "company": "Mahindra & Mahindra",
+        "sector": "Automobiles & Parts",
+        "rd_usd_mn": 350.2,
+        "share_top100_pct": 6.0
+      },
+      {
+        "rank": 4,
+        "company": "Hindustan Aeronautics",
+        "sector": "Aerospace & Defence",
+        "rd_usd_mn": 314.1,
+        "share_top100_pct": 5.4
+      },
+      {
+        "rank": 5,
+        "company": "Tata Consultancy Services",
+        "sector": "Software & Computer Services",
+        "rd_usd_mn": 305.3,
+        "share_top100_pct": 5.2
+      },
+      {
+        "rank": 6,
+        "company": "Dr. Reddy's Laboratories",
+        "sector": "Pharmaceuticals & Biotech",
+        "rd_usd_mn": 220.0,
+        "share_top100_pct": 3.8
+      },
+      {
+        "rank": 7,
+        "company": "Sun Pharmaceutical",
+        "sector": "Pharmaceuticals & Biotech",
+        "rd_usd_mn": 207.6,
+        "share_top100_pct": 3.5
+      },
+      {
+        "rank": 8,
+        "company": "Lupin",
+        "sector": "Pharmaceuticals & Biotech",
+        "rd_usd_mn": 159.3,
+        "share_top100_pct": 2.7
+      },
+      {
+        "rank": 9,
+        "company": "Mylan Laboratories",
+        "sector": "Pharmaceuticals & Biotech",
+        "rd_usd_mn": 148.9,
+        "share_top100_pct": 2.5
+      },
+      {
+        "rank": 10,
+        "company": "Cipla",
+        "sector": "Pharmaceuticals & Biotech",
+        "rd_usd_mn": 144.0,
+        "share_top100_pct": 2.5
+      },
+      {
+        "rank": 11,
+        "company": "Bharat Electronics",
+        "sector": "Aerospace & Defence",
+        "rd_usd_mn": 135.5,
+        "share_top100_pct": 2.3
+      },
+      {
+        "rank": 12,
+        "company": "Maruti Suzuki",
+        "sector": "Automobiles & Parts",
+        "rd_usd_mn": 96.3,
+        "share_top100_pct": 1.6
+      },
+      {
+        "rank": 13,
+        "company": "Infosys",
+        "sector": "Software & Computer Services",
+        "rd_usd_mn": 82.5,
+        "share_top100_pct": 1.4
+      },
+      {
+        "rank": 14,
+        "company": "HCL Technologies",
+        "sector": "Software & Computer Services",
+        "rd_usd_mn": 69.5,
+        "share_top100_pct": 1.2
+      },
+      {
+        "rank": 15,
+        "company": "Bajaj Auto",
+        "sector": "Automobiles & Parts",
+        "rd_usd_mn": 66.0,
+        "share_top100_pct": 1.1
+      }
+    ]
+  },
+  "mnc_rd_hub": {
+    "description": "India hosts a large share of multinational corporate R&D. CTIER estimates MNC R&D performed inside India and tracks the growth of MNC R&D / global capability centres (GCCs).",
+    "year": "2023",
+    "source": "ctier_2025",
+    "mnc_rd_in_india_usd_bn": 15.1,
+    "mnc_rd_in_india_prev_usd_bn": 12.8,
+    "prev_year": "2021",
+    "growth_pct": 18.0,
+    "centres_2010": 981,
+    "centres_2023": 1580,
+    "india_top100_domestic_rd_usd_bn_derived": 5.8,
+    "juxtaposition_note": "CTIER estimates MNCs perform at least US$15.1bn of R&D inside India (2023) — roughly 2.6x the ~US$5.8bn spent by India's entire top-100 listed industrial R&D spenders combined (derived). India is a major R&D destination for foreign firms even as its own firms under-invest.",
+    "method_note": "MNC estimate assumes the 69 top-100 global R&D firms with verified India R&D centres spend ~3% of their global R&D (US$504bn) in India; CTIER calls US$15.1bn a conservative lower bound.",
+    "tiers": [
+      {
+        "label": "Top 2500 global R&D firms",
+        "usd_bn": 1324,
+        "share_pct": 100
+      },
+      {
+        "label": "Top 100 global R&D firms",
+        "usd_bn": 673,
+        "share_pct": 51
+      },
+      {
+        "label": "89 of top 100 present in India",
+        "usd_bn": 628,
+        "share_pct": 47
+      },
+      {
+        "label": "69 with R&D centres in India",
+        "usd_bn": 504,
+        "share_pct": 38
+      }
+    ]
+  },
+  "patents": {
+    "description": "Top patentees at the Indian Patent Office, 2022-23. Foreign (non-resident) firms dominate patent grants in India far more than domestic firms; note that Samsung's Bengaluru R&D centre appears among 'resident' patentees — an MNC GCC.",
+    "year": "2022-23",
+    "source": "ctier_2025",
+    "resident_top10_total": 1799,
+    "non_resident_top10_total": 4195,
+    "resident": [
+      {
+        "name": "Tata Consultancy Services",
+        "patents": 230
+      },
+      {
+        "name": "CSIR",
+        "patents": 221
+      },
+      {
+        "name": "TVS Motor",
+        "patents": 197
+      },
+      {
+        "name": "BHEL",
+        "patents": 194
+      },
+      {
+        "name": "Samsung R&D Bengaluru",
+        "patents": 167
+      },
+      {
+        "name": "Mahindra & Mahindra",
+        "patents": 164
+      },
+      {
+        "name": "Wipro",
+        "patents": 163
+      },
+      {
+        "name": "IIT Madras",
+        "patents": 161
+      },
+      {
+        "name": "IIT Bombay",
+        "patents": 153
+      },
+      {
+        "name": "DRDO",
+        "patents": 149
+      }
+    ],
+    "non_resident": [
+      {
+        "name": "Qualcomm",
+        "patents": 754
+      },
+      {
+        "name": "Samsung Electronics",
+        "patents": 581
+      },
+      {
+        "name": "Ericsson",
+        "patents": 559
+      },
+      {
+        "name": "Huawei",
+        "patents": 525
+      },
+      {
+        "name": "Philips",
+        "patents": 472
+      },
+      {
+        "name": "Honda Motor",
+        "patents": 332
+      },
+      {
+        "name": "Microsoft",
+        "patents": 266
+      },
+      {
+        "name": "General Electric",
+        "patents": 257
+      },
+      {
+        "name": "Mitsubishi Electric",
+        "patents": 229
+      },
+      {
+        "name": "JFE Steel",
+        "patents": 220
+      }
     ]
   }
 }
